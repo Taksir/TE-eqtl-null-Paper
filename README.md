@@ -55,8 +55,8 @@ Every number in the paper comes from a file in `results/`. Each stage note in `r
 1. Get the code and install the software:
 
    ```bash
-   git clone <this repository URL> te-eqtl-null-paper
-   cd te-eqtl-null-paper
+   git clone https://github.com/Taksir/TE-eqtl-null-paper.git
+   cd TE-eqtl-null-paper
    bash env/setup.sh
    export TEQ_ROOT=$PWD
    ```
@@ -97,4 +97,4 @@ Please cite the paper. `CITATION.cff` has the metadata, and GitHub shows it unde
 
 ## License
 
-The code, result tables and derivations are under the MIT License (`LICENSE`). The manuscript text and figures in `paper/` are the author's work under review. Do not reuse them before publication without the author's permission.
+The code, result tables and derivations are under the MIT License (`LICENSE`). The manuscript text and figures in `paper/` are under the Creative Commons Attribution 4.0 International License (CC BY 4.0, `LICENSE-CC-BY-4.0`).

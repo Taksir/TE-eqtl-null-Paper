@@ -20,5 +20,5 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-This license covers the code, result tables and derivations. It does not
-cover the manuscript text and figures in paper/ (see README.md).
+This license covers the code, result tables and derivations. The manuscript
+text and figures in paper/ are under CC BY 4.0 (see LICENSE-CC-BY-4.0).
