@@ -1,0 +1,5 @@
+arm	rung	covariate_columns	gamma_median	gamma_max
+EUR	R0	2	0.00280	0.00283
+EUR	R1	2	0.00280	0.00283
+EUR	R2	5	0.00283	0.00286
+EUR	R4	44	0.11361	0.12386

@@ -1,0 +1,328 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{approxm}{Approximation}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{A null model for false trans TE-eQTL hits, version 2 (post hoc revision)}
+\author{Stage 3b, te-eqtl-null repository}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Version 1 of the null model (\texttt{derivation/null\_model.tex}) made blind predictions that an
+independent referee then checked; its far-tail layer and its variance layer were wrong
+(\texttt{derivation/null\_model\_errata.tex}). This document derives version 2. It is a
+\emph{post hoc} revision: it was written after the v1 comparison with the permutation scans was
+known. It was developed on synthetic data and on the EUR arm only (development arm) and then frozen
+and tested on the ALL and YRI arms (held-out arms). v2 replaces the v1 marginal law of the test
+statistic for the within-population permutation null by that permutation law itself: the
+correlation of the scan is a linear permutation statistic in the raw dosage divided by a nearly
+constant norm, and its tail is computed by a conditional saddlepoint approximation within
+populations, with the label of each gene's most extreme sample enumerated exactly. The variance
+layer adds the first-order (shift) Hermite term, applies the hotspot multiplier to the Gaussian part
+only, and adds a clumping term for hits that share an outlier sample. Code:
+\texttt{src/nullmodel\_v2.py}; scripts \texttt{scripts/60\_*}--\texttt{6*\_*}.
+\end{abstract}
+
+\section{What changed and why}
+\begin{center}
+\begin{tabular}{@{}p{3.6cm}p{5.4cm}p{5.6cm}@{}}
+\toprule
+v1 & Error found by the referee & v2 \\
+\midrule
+Layer 1: sphere law with population projections fixed & not the within-population permutation law (finding 5) & exact representation of the permutation statistic, strata kept (Section 2) \\
+Layer 2: symmetric Pearson VII from $(A_4,B_4)$ & wrong family for a one-sided, bounded, lumpy tail; third moment dropped (findings 1, 4) & conditional saddlepoint of the stratified permutation law, one-sided in each tail, with the support bound and the most extreme sample treated exactly (Sections 3--4) \\
+P2: hotspot multiplier on all central rates incl.\ Layer 2 excess & sd too large up to 60-fold (finding 3) & multiplier on the Gaussian (central) part only (Section 6) \\
+Odd Hermite terms set to zero & sd too small where structure dominates (finding 2) & $k=1$ term for shifted pairs (Section 6) \\
+$k\ge4$ terms Gaussian & isotropic baseline of the same order as $k=2$ (finding 7) & isotropic locus baseline removed (Section 6) \\
+BH point mass at zero from PRDS & statement wrong (finding 6) & taken from the model Monte Carlo only \\
+\bottomrule
+\end{tabular}
+\end{center}
+The structured null (population axes plus SNP PCs) is not revised; v2 predicts only the
+within-population permutation null, which is the acceptance comparator.
+
+\section{The statistic under a within-population permutation}
+
+Let $n$ samples be split into strata (populations) $s=1,\dots,S$ of sizes $n_s$. Let $C$ be the
+$n\times(q+1)$ covariate matrix (intercept included), $P=I-C(C^\top C)^{-1}C^\top$, and $Q$ an
+orthonormal basis of the column span of $C$. For a locus with raw dosage vector $g\in\{0,1,2\}^n$ and
+a gene with expression vector $e$, the scan uses $x=Pg$, $y=Pe/\|Pe\|$ and $r=\langle x,y\rangle/\|x\|$.
+The stage 2 permutation replaces $g$ by $\Pi g$, with $\Pi$ a uniform permutation within each
+stratum, and then residualises.
+
+\begin{lemma}[exact representation]\label{lem:rep}
+Under the within-population permutation,
+\begin{equation}
+r = \frac{S}{D},\qquad S=\sum_{i=1}^n y_i\,g_{\pi(i)},\qquad D^2 = \|P\Pi g\|^2 = \|g\|^2-\|Q^\top\Pi g\|^2 .
+\end{equation}
+The law of $S$ depends on the locus only through the dosage counts $(n_{s0},n_{s1},n_{s2})$ of each
+stratum.
+\end{lemma}
+\begin{proof}
+$\langle P\Pi g,y\rangle = \langle \Pi g,Py\rangle=\langle\Pi g,y\rangle$ because $y\in\operatorname{range}(P)$.
+$\|P\Pi g\|^2=\|\Pi g\|^2-\|Q^\top\Pi g\|^2$ and $\|\Pi g\|=\|g\|$. Within stratum $s$, $\Pi$ assigns the
+multiset of the stratum's dosages to its samples uniformly at random.
+\end{proof}
+So the numerator is exact for every rung, including the rungs with PCs; only the denominator
+varies with the covariates. The v1 representation (sphere law with fixed population projections)
+is not needed: the population shift is part of $\E S$.
+
+\begin{lemma}[exact stratified cumulants of $S$]\label{lem:cum}
+Write, per stratum, $\bar g_s,\bar y_s$ for the stratum means, $a=g-\bar g_s$, $b=y-\bar y_s$ (centred within
+the stratum) and $A_{k,s}=\sum_{i\in s}a_i^k$, $B_{k,s}=\sum_{i\in s}b_i^k$. Then
+\begin{align}
+\E S &= \sum_s n_s\bar g_s\bar y_s,\\
+\Var S &= \sum_s \frac{A_{2,s}B_{2,s}}{n_s-1},\\
+\kappa_3(S) &= \sum_s \frac{n_s\,A_{3,s}B_{3,s}}{(n_s-1)(n_s-2)},
+\end{align}
+and $\kappa_4(S)=\sum_s(m_{4,s}-3v_s^2)$ with $v_s=A_{2,s}B_{2,s}/(n_s-1)$ and $m_{4,s}$ the fourth moment of
+v1 Lemma 2 written with unnormalised power sums:
+$m_{4,s} = \frac{A_4B_4}{n} + \frac{3(A_2^2-A_4)(B_2^2-B_4)+4A_4B_4}{n(n-1)} + \frac{6(2A_4-A_2^2)(2B_4-B_2^2)}{n(n-1)(n-2)} + \frac{(3A_2^2-6A_4)(3B_2^2-6B_4)}{n(n-1)(n-2)(n-3)}$
+(stratum index dropped, $n=n_s$).
+\end{lemma}
+\begin{proof}
+Strata are permuted independently, so cumulants add. Within a stratum,
+$\sum_{i\in s}y_ig_{\pi(i)} = n_s\bar y_s\bar g_s+\sum_{i\in s}b_ia_{\pi(i)}$ because $\sum b_i=\sum a_i=0$. For
+$T=\sum_ib_ia_{\pi(i)}$ with zero-sum vectors, group the index tuples of $\E T^k$ by their pattern of
+equal indices as in v1 Lemma 2. For $k=3$ the monomial sums over distinct indices are
+$\{3\}$: $A_3$; $\{2,1\}$ (3 patterns): $p_2p_1-p_3=-A_3$; $\{1,1,1\}$: $p_1^3-3p_1p_2+2p_3=2A_3$. Hence
+$\E T^3 = \frac{A_3B_3}{n}+\frac{3A_3B_3}{n(n-1)}+\frac{4A_3B_3}{n(n-1)(n-2)} = \frac{nA_3B_3}{(n-1)(n-2)}$,
+since $(n-1)(n-2)+3(n-2)+4=n^2$. For $k=2$: $A_2B_2/n+A_2B_2/(n(n-1))=A_2B_2/(n-1)$. For $k=4$ the pattern
+sums of v1 Lemma 2 hold with $p_2=A_2$ instead of 1.
+\end{proof}
+For centred unit vectors in one stratum, $\E r^3 = nA_3B_3/((n-1)(n-2))$, the formula the referee
+derived and checked by enumeration. The skewness of the pair is about the product of the two sample
+skewnesses over $\sqrt n$; it is the quantity that v1 dropped.
+
+\section{Tail of $S$: conditional saddlepoint}
+
+Fix a stratum and label its samples' dosages by $k\in\{0,1,2\}$ with values $v_k=k$. Draw labels
+$L_i$ independently with $P(L_i=k)=p_k=n_{sk}/n_s$; conditionally on the label counts being
+$(n_{s0},n_{s1},n_{s2})$, the labels are a uniform permutation of the stratum's dosages. So the law of
+$S$ is the conditional law of $\sum_iy_iv_{L_i}$ given the count vector $N$. The joint cumulant
+generating function of $(S,N_1,N_2)$ under independent labels is
+\begin{equation}
+K(t,\lambda) = \sum_s\sum_{i\in s}\log\Big(\sum_k p_{sk}\,e^{\lambda_{sk}+t\,v_ky_i}\Big),
+\end{equation}
+with one $\lambda$-vector per stratum (one reference label per stratum has $\lambda=0$, and labels with
+count 0 are dropped). For a tilt $t$, $\hat\lambda(t)$ solves $\partial K/\partial\lambda_{sk}=n_{sk}$; this
+splits into one $2\times2$ convex problem per stratum. Let $\hat K(t)=K(t,\hat\lambda)-\sum\hat\lambda_{sk}n_{sk}$,
+$s(t)=\hat K'(t)$, $H_s(t)$ the $\lambda$-Hessian of stratum $s$, and $V(t)$ the Schur complement of the full
+Hessian with respect to the $\lambda$ block, $V=\sum_s(K_{tt,s}-K_{t\lambda,s}H_s^{-1}K_{\lambda t,s})$.
+
+\begin{approxm}[Q1, double saddlepoint]
+For $t>0$,
+\begin{equation}\label{eq:lr}
+P\big(S\ge s(t)\big)\approx 1-\Phi(w)+\phi(w)\Big(\frac1u-\frac1w\Big),\quad
+w=\sqrt{2\,(t\,s(t)-\hat K(t))},\quad
+u=t\sqrt{V(t)}\prod_s\Big(\frac{\det H_s(t)}{\det H_s(0)}\Big)^{1/2},
+\end{equation}
+and symmetrically for $t<0$ and the lower tail. This is the Lugannani--Rice form of the
+double saddlepoint approximation for a conditional distribution.
+% TODO citation check: double saddlepoint for conditional distributions (Skovgaard 1987?) and
+% saddlepoint approximations for permutation tests / sampling without replacement (Robinson 1982?;
+% Davison and Hinkley 1988?) -- verify before citing; not cited here.
+\end{approxm}
+The approximation is evaluated along a path of tilts $t=\pm\tau/\sqrt{\Var S}$, $\tau\in[0.25,300]$ (30
+geometrically spaced points per side, warm-started Newton steps for $\hat\lambda$). The upper end
+matters on the short (bounded) side of the law: there $s(t)$ approaches the support bound only as
+$t\to\infty$, and with an upper end of 14 (the first development version) the path stopped short of the
+bound, the tail was extrapolated, and it was overpredicted by up to a factor $10^6$ at $n=87$ in the
+exact synthetic test, and $\log P$ is interpolated in $s$ through
+$w(s)$ and the correction $\log P-\log\bar\Phi(w)$ (both smooth in $s$). The two tails are computed
+separately, so the approximation keeps the skewness of the law: there is no symmetric fit.
+
+\paragraph{Support bound.} $S$ is bounded: its maximum over within-stratum permutations puts the 2s on
+the largest $y$ of the stratum, then the 1s (rearrangement), and symmetrically for the minimum. A
+threshold beyond the bound has probability exactly 0.
+
+\paragraph{Conditioning on the most extreme sample.} A gene whose variance comes from one sample makes
+the law of $S$ a mixture: hit if and only if that sample receives a carrier label. A saddlepoint
+smooths the mixture. v2 therefore enumerates the label $a$ of the gene's most extreme sample $i^*$
+exactly (probability $n_{s a}/n_s$ in its stratum), removes $i^*$, and applies Q1 to the remainder
+with the counts reduced by one:
+\begin{equation}
+P(S\ge c)=\sum_a\frac{n_{s(i^*)a}}{n_{s(i^*)}}\,P\big(S_{-i^*}\ge c-v_ay_{i^*}\mid N_{-i^*}\big).
+\end{equation}
+For a remainder threshold on the near side of its mean, the tail is one minus the opposite tail
+(Section 3 paths), or the Gaussian law with the exact mean and variance when it lies within
+0.25 sd of the mean.
+
+\paragraph{Compression.} For speed each gene vector is represented, per stratum, by its 10 largest and
+10 smallest values (exact) and 10 groups of the middle order statistics, each replaced by two points at
+mean $\pm$ sd with half the group's weight (first two moments of each group kept). On 1000 real EUR R0
+pairs the change in $\log P$ at $z=4.5$ to $6.5$ has median 0 and maximum 0.028, and the summed tail
+changes by less than $10^{-4}$ (relative).
+
+\section{The denominator}
+$D^2=\|g\|^2-\|X\|^2$ with $X=Q^\top\Pi g$. $X$ has the exact permutation mean $m=\sum_s\bar g_sU_s$ and
+covariance $\Sigma=\sum_sc_sM_s$, with $U_s=\sum_{i\in s}Q_i$, $M_s$ the within-stratum scatter matrix of
+the rows of $Q$, and $c_s=A_{2,s}/(n_s-1)$. Hence $\E D^2=\|g\|^2-\tr\Sigma-\|m\|^2$ exactly.
+\begin{approxm}[Q2]
+$\Var D^2\approx2\tr\Sigma^2+4m^\top\Sigma m$ (Gaussian $X$); $D^2$ is treated as normal, and
+$P(|S/D|>r_c)$ is averaged over 5 Gauss--Hermite nodes of $D^2$. The dependence of $D$ on $S$ is
+taken from a uniform rotation of the within-stratum centred permuted dosage vector $a_\pi$ (fixed
+norm $A=\sum_sA_{2,s}$): its squared length along the gene direction is about $(S-\E S)^2/B_2$
+($B_2=\sum_sB_{2,s}$), and the rest is spread evenly over the other directions, so that
+\begin{equation}
+\E[D^2\mid S]\approx\E D^2+\gamma\,\frac{(S-\E S)^2-\Var S}{B_2},\qquad \gamma=\frac{\tr\Sigma}{A}.
+\end{equation}
+The event $|S|>r_cD$ then becomes $S>s_+$ or $S<s_-$ with $s_\pm$ the roots of
+$(u+\mu)^2=r_c^2\big(D_0^2+\gamma u^2/B_2\big)$, $u=S-\mu$, $\mu=\E S$, $D_0^2$ the quadrature node of $D^2$ minus
+$\gamma\Var S/B_2$.
+\end{approxm}
+Without this term (treating $S$ and $D$ as independent, the first development version) v2
+overpredicted EUR R4--R6b, where 43 covariates take $\gamma\approx0.11$ of the dosage variance, by about
+9--10\% at $10^{-6}$ and 12--36\% at $10^{-8}$ (\texttt{results/stage3b/dev/comparison\_v2\_dev\_before\_SD\_dependence.tsv}). For a Gaussian sphere the term reproduces the exact
+$\mathrm{Beta}(1/2,(n-q-2)/2)$ law of $r$ to first order in $\gamma r_c^2$; with one or two covariates
+($\gamma\approx0.003$) it changes nothing.
+Check (EUR R4, 200 loci, 2000 permutations of the raw dosages): $\E D^2$ agrees to $1.6\times10^{-3}$
+(largest relative deviation), and the formula's $\Var D^2$ is 0.88 (median) of the simulated one. The
+relative sd of $D^2$ is about 3\% at R4 ($q=43$) and below 0.5\% at R0/R1. Beyond the first-order
+term above, the dependence of $S$ and $D$ is ignored: the rotation argument treats $a_\pi$ as uniform on
+its sphere, which it is not for sparse dosages, and $y\perp Q$ holds globally but not within strata.
+
+\section{Summing over pairs}
+The expected count of locus $j$ at level $p$ is $\lambda_j(p)=\sum_{g\in\mathcal T_j}P_{jg}(p)$ over its
+trans genes. Computing Q1 for all $\approx8\times10^7$ pairs is too slow, so v2 uses a control variate
+and importance sampling over genes (numerical integration of the analytic per-pair law; no genotype
+vector is permuted).
+\begin{itemize}
+\item Proxy $q_{jg}(p)$ for every pair: $r=\mu_{jg}+\tilde\sigma_{jg}U$ with
+$\mu_{jg}=\E S/\sqrt{\E D^2}$, $\tilde\sigma_{jg}^2=(\nu+1)\Var S/\E D^2$, $U^2\sim\mathrm{Beta}(1/2,\nu/2)$,
+$\nu=d-A-1$ ($A$ = number of population axes not absorbed by $C$): the two-moment, symmetric law with the
+exact stratified mean and variance (v1 Layer 1 with stratified moments). Evaluated on a
+$(\mu,\tilde\sigma)$ cell table (steps $5\times10^{-4}$, $5\times10^{-3}$).
+\item Sampling: for each locus, $M$ genes drawn with replacement with probability
+$\pi_{jg}\propto 0.95\,h_{jg}/\sum h+0.05/|\mathcal T_j|$, where $h_{jg}$ is the proxy at three reference
+levels ($10^{-5},10^{-7},10^{-9}$) times $1+|\gamma_3|z^3/6+|\gamma_4|z^4/24+\gamma_3^2z^6/72$ (an Edgeworth-size
+weight from the exact standardised cumulants $\gamma_3,\gamma_4$ of Lemma~\ref{lem:cum}).
+\item $M=32$ for the development arm (EUR R0--R6a), $M=12$ for the EUR R6b rerun and $M=6$ for the
+held-out arms (time budget of the held-out runs on a shared machine). $M$ sets only the Monte Carlo error of the estimator below,
+which is reported.
+\item Estimator: $\hat\lambda_j(p)=\sum_gq_{jg}(p)+\frac1M\sum_{m}\frac{P_{jg_m}(p)-q_{jg_m}(p)}{\pi_{jg_m}}$,
+unbiased for $\lambda_j(p)$ given the per-pair law; its variance is estimated from the $M$ draws and
+reported as \texttt{pred\_mean\_se}.
+\end{itemize}
+
+\paragraph{Decomposition.} With $q^0_{jg}$ the proxy at zero shift,
+$\E H(p)=Np+\underbrace{\textstyle\sum(q^0-p)}_{\text{(b1) within-stratum variance}}
++\underbrace{\textstyle\sum(q-q^0)}_{\text{(b2) shift}}+\underbrace{\textstyle\sum(P-q)}_{\text{(c) heavy tail / discreteness}}$.
+The tables report (a) $Np$, (b) the structure excess (b1+b2; b2 alone as \texttt{shift\_excess}),
+(c) the heavy-tail excess.
+
+\section{Variance and the law of the count}
+Per locus the rate is split into the central part $\lambda^c_j=\sum_gq^0_{jg}$, the shift part
+$\lambda^s_j=\sum_g(q_{jg}-q^0_{jg})$ and the heavy part $\lambda^h_j=\lambda_j-\sum_gq_{jg}$.
+
+\paragraph{Central part.} As v1: hotspot multiplier $M_j(\xi)$ from the locus alignment with the
+expression factors (v1 Lemma 5, importance-sampled), and a global frailty that carries the cross-locus
+Hermite variance with the Haar $k=2$ term (v1 Lemma 4). Changes: the multiplier and the frailty act
+on $\lambda^c$ only (finding 3, finding 8); and for $k\ge4$ the isotropic locus baseline is removed: for
+locus pairs in different LD clusters the series term $b_k\sum_{j\ne j'}\rho_{jj'}^kM_k^Y$ is replaced
+by $b_k\big(\sum_{j\ne j'}\rho_{jj'}^k-\#\{j\ne j'\}\E\rho^k\big)M_k^Y$ with $\E\rho^k$ the moment of one
+coordinate of a uniform unit vector in $d'$ dimensions (finding 7). This is an approximation (Q3): only
+the locus side is corrected, by analogy with Lemma 4; the exact Haar fourth moment is not derived.
+
+\paragraph{Shift part: the $k=1$ term.}
+\begin{lemma}
+Let $Z_{jg}=(S_{jg}-\E S_{jg})/\sqrt{\Var S_{jg}}$ and $f_{jg}=\mathbf 1\{|S_{jg}|>r_cD_j\}$. If $Z$ is
+standard normal, $c_{1,jg}=\E[f_{jg}Z_{jg}]=\phi(z^+_{jg})-\phi(z^-_{jg})$ with
+$z^\pm_{jg}=(\pm r_c\sqrt{\E D_j^2}-\E S_{jg})/\sqrt{\Var S_{jg}}$, and the first-order part of the count has
+variance
+\begin{equation}
+V_1=\sum_s\frac1{n_s-1}\Big\|\sum_{j,g}\frac{c_{1,jg}}{\sqrt{\Var S_{jg}}}\,a_{j,s}b_{g,s}^\top\Big\|_F^2-\sum_{j,g}c_{1,jg}^2 ,
+\end{equation}
+with $a_{j,s},b_{g,s}$ the stratum-centred vectors restricted to stratum $s$.
+\end{lemma}
+\begin{proof}
+$\Cov(S_{jg},S_{j'g'})=\sum_s\langle a_{j,s},a_{j',s}\rangle\langle b_{g,s},b_{g',s}\rangle/(n_s-1)$ (v1 Lemma 3 applied
+in each stratum; strata independent). The first Hermite projection of $f_{jg}$ is $c_{1,jg}Z_{jg}$, so
+the variance of $\sum c_1Z$ is the double sum of $c_1c_1'\Cov(Z,Z')$, which is the Frobenius norm above.
+The diagonal $j=j',g=g'$ is part of the per-pair Bernoulli variance and is removed.
+\end{proof}
+In the Monte Carlo the shift parts of all loci are multiplied by one shared factor $1+\eta$,
+$\eta\sim N(0,V_1/(\sum_j\lambda^s_j)^2)$, comonotone across levels.
+
+\paragraph{Clumping of heavy-tail hits.}
+A sparse locus whose carrier label lands on a sample that is extreme for many genes hits all of them
+in the same permutation (EUR R0 permutations: mean count 62 at $10^{-8}$ with sd 25, far above
+Poisson). v2 uses the first-order decomposition in the labels of the extreme samples:
+$\Var\E[H_j\mid L_{i}, i\in\mathcal I]\approx\sum_{i}\sum_ap_{a}\big(\sum_{g:i^*_g=i}(P_{jg}(\cdot\mid a)-P_{jg})\big)^2$,
+estimated without bias from the $M$ sampled genes of the locus by a U-statistic over pairs of draws that
+share their extreme sample. In the Monte Carlo the non-central rate $\lambda^s_j+\lambda^h_j$ of the loci of one LD
+cluster is multiplied by one log-normal factor with mean 1 and this variance (coherent sum over the
+cluster). This is approximation Q4: it ignores interactions between samples and the overlap of carriers
+between loci in different LD clusters.
+
+\paragraph{Monte Carlo and BH.} 2000 replicates of the fitted model: per replicate one factor alignment
+per LD cluster, one global frailty, one shift factor, one clumping factor per LD cluster, Poisson
+counts per locus at the fixed levels, and a nested Poisson count path on the level grid, to which the
+BH rule is applied. The predicted BH mean, sd and $P(\text{count}=0)$ are those of the Monte Carlo; no
+bound from PRDS is used.
+
+\section{Where v2 fails or is not checked}\label{sec:limits}
+\begin{enumerate}
+\item Q1 is a smooth approximation of a lumpy law. The exact check
+(\texttt{results/stage3b/simulation/saddle\_vs\_exact.tsv}, lattice dynamic programme, carrier
+frequencies 0.05, 0.12, 0.3; 288 tails from $10^{-4}$ to $10^{-10}$) was made with the \emph{first}
+engine version (tilt range up to 14) and was not repeated for the frozen engine. In that version the
+ratio saddlepoint/exact (with the extreme sample conditioned) at $n=358$ (one stratum or four strata)
+was 0.97--1.00 for Gaussian genes, 0.98--1.00 for genes with one outlier, 0.87--1.00 for symmetric
+log-normal genes and 0.93--1.01 on the long side of skewed log-normal genes; on the short (bounded)
+side of skewed log-normal genes it overpredicted, up to a factor 4.7 ($\sigma=1$) and 1794
+($\sigma=1.4$). At $n=87$ the medians were 0.98--1.03 except on that short side (medians 2.4 and 40),
+and the largest ratios, at $10^{-10}$, were 3.3 (Gaussian), 31 (outlier), 23 (symmetric log-normal) and
+$1.8\times10^6$ (short side, $\sigma=1.4$).
+The extended tilt range of the frozen engine was introduced to remove this short-side failure; its
+effect is checked only indirectly, by the EUR development comparison and the synthetic scenarios
+of Section~\ref{sec:sim}.
+\item Q2 keeps only the first-order dependence of $S$ and $D$ (rotation argument).
+\item Validity: the within-population permutation null only (the acceptance comparator of stage 2);
+dosages in $\{0,1,2\}$; strata independent; the per-pair law is used at levels down to about
+$10^{-10}$, where Q1 was checked.
+\item The proxy, the sampling weights and the support bound are exact or unbiased; the estimator's
+variance is reported.
+\item Q3 and Q4 are approximations of the variance; only the second moment is matched; shapes
+(Gamma, log-normal) are choices.
+\item The structured null is not revised.
+\end{enumerate}
+
+\section{Synthetic validation}\label{sec:sim}
+The per-pair check against the exact permutation law is summarised in Section~\ref{sec:limits} (item 1). The
+check of the full count predictor on the synthetic scenarios of stage 3 (in particular log-normal,
+sparse log-normal and outliers, where v1 failed), \texttt{scripts/63\_simulate\_v2.py}, was set up but
+not run for the frozen code in this stage (machine time went to the held-out predictions).
+
+\section{Results}
+Frozen predictions: \texttt{results/stage3b/predictions\_v2.tsv}, commit \texttt{dadd9ac}
+(\texttt{results/stage3b/FROZEN.md}). EUR is the development arm; ALL and YRI are held out. A cell passes
+when the predicted mean lies in the 2.5--97.5\% interval of the stage 2 permutation counts.
+\input{v2_results_tables}
+ALL (held out) passes 32/32 cells. YRI (held out) passes 13/28: all 12 cells of R0, R1, R3 and one
+of R4 (Bonferroni); v2 overpredicts YRI R4--R6b (ratio 1.75--5.71 at R4, 2.50--20.3 at R5--R6b,
+\texttt{comparison\_v2.tsv}). These YRI rungs have $n=87$ and $q=28$ covariates, so the covariate share
+of the dosage variance is large; the first-order S--D term of Q2 (with the factor $\gamma r_c^2/B_2$
+capped at 0.5) and the Gaussian law of $D^2$ were developed at $q/n\le0.12$ (EUR) and are the likely
+cause; not verified. A possible fix (untested): the exact sphere (Beta) law for the
+covariate directions in place of the first-order term. In YRI the stage 2 bundles with $K=17$
+expression PCs are used; stage 2b found $K=13$ by the PC rule; the bundles and permutations are
+consistent with each other.
+
+The variance layer has a pathology seen before the freeze in the held-out predictions: where the
+heavy-tail rate of a locus is negative, the per-cluster clumping variance reaches its cap and a few
+Monte Carlo replicates carry very large counts (ALL R2 and R3: predicted sd up to 36 times the
+permutation sd; \texttt{comparison\_v2\_ratios.tsv}). The mean at fixed levels is analytic and not
+affected; the BH mean (Monte Carlo) is.
+
+\end{document}

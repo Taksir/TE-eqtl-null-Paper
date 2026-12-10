@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "A null model for trans TE-eQTL scans: expected false associations from population structure, expression factors and heavy tails"
+type: software
+authors:
+  - family-names: "Majumder"
+    given-names: "Md Taksir Hasan"
+    orcid: "https://orcid.org/0009-0009-0936-5835"
+    affiliation: "University of North Carolina at Chapel Hill"
+license: MIT
+date-released: "2026-12-10"
+keywords:
+  - transposable elements
+  - eQTL
+  - trans-eQTL
+  - null model
+  - population structure
+  - Geuvadis
+  - 1000 Genomes

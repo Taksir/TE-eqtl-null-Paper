@@ -1,0 +1,6 @@
+Biallelic ACGT SNPs with minor allele count >= 5 in the 445 overlap samples (all chromosomes, step 4 output chrN.all): 14540059
+per chromosome: chr1=1140762, chr2=1225860, chr3=1031632, chr4=1056277, chr5=924093, chr6=942081, chr7=860403, chr8=813209, chr9=633763, chr10=728115, chr11=719073, chr12=695896, chr13=523326, chr14=472284, chr15=426653, chr16=466255, chr17=400347, chr18=413483, chr19=337692, chr20=320821, chr21=204339, chr22=203695
+Pool (random thin, keep prob 0.15, seed 20261210): 2180527 SNPs; chromosomes: 22
+Pool MAF (445) bins: <1%: 430119; 1-5%: 768917; 5-10%: 220227; 10-30%: 446249; 30-50%: 315015
+Pool SNPs with MAF>=5% (445): 981491; >=1%: 1750408
+LD-pruned common SNPs (MAF>=5% in 445, excl. long-range LD regions, indep-pairwise 200kb 1 0.1), sum over chr prune.in: 114160

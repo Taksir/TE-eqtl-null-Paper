@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lineno}
+
+\newcommand{\authortodo}[1]{\textbf{\textcolor{red}{[AUTHOR TO DO: #1]}}}
+\input{numbers.tex}
+
+% Figures are included only when the file exists, so the paper compiles without them.
+\newcommand{\figfile}[2]{\IfFileExists{figures/#1}{\includegraphics[width=#2]{figures/#1}}{\fbox{\parbox{0.8\linewidth}{\centering Figure file figures/#1 not found.}}}}
+
+\title{A null model for trans TE-eQTL scans: expected false associations from population structure, expression factors and heavy tails}
+\author{Md Taksir Hasan Majumder\\
+\small Department of Computer Science, University of North Carolina at Chapel Hill, Chapel Hill, NC, USA\\
+\small ORCID: 0009-0009-0936-5835}
+\date{}
+
+\begin{document}
+\maketitle
+\linenumbers
+
+\input{sections/abstract.tex}
+\input{sections/introduction.tex}
+\input{sections/results.tex}
+\input{sections/discussion.tex}
+\input{sections/methods.tex}
+\input{sections/declarations.tex}
+
+\FloatBarrier
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theHtable}{S\arabic{table}}
+\renewcommand{\theHfigure}{S\arabic{figure}}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\input{sections/supplement.tex}
+
+\end{document}

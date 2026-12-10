@@ -1,0 +1,145 @@
+\section{Results}
+
+\subsection{Data and the ladder of steps}
+
+The data are \nSamples{} Geuvadis LCL samples that have a 1000 Genomes phase 3 genotype \citep{lappalainen2013,genomes2015}. Of these, \nSamplesEUR{} are European (CEU \nSamplesCEU{}, FIN \nSamplesFIN{}, GBR \nSamplesGBR{}, TSI \nSamplesTSI{}) and \nSamplesYRI{} are Yoruba (YRI). The scans use three samples. The European sample is the main analysis. The pooled sample has all \nSamples{} individuals, which is the design of Wang et al.\ \citep{wang2017}. The third is the Yoruba sample. TE genotypes are the Alu, L1 and SVA calls of the phase 3 structural variant release \citep{sudmant2015}. They include insertions of non-reference elements and deletions of reference elements. With a minor allele frequency of at least 5\% in the sample, there are \nManEURRzeroLoci{} autosomal loci in the European sample, \nManALLRzeroLoci{} in the pooled sample and \nManYRIRzeroLoci{} in the Yoruba sample. All scans use the same \nManEURRzeroGenes{} genes, except the two mappability steps, which keep \nManEURRsixbGenes{}. A pair is trans when the locus and the gene lie on different chromosomes or more than 1\,Mb apart. This gives \nManEURRzeroTransTests{} trans tests in the simplest European scan.
+
+Table~\ref{tab:rungs} defines the eight steps of the ladder. The simplest step regresses raw expression on dosage with sex as the only covariate. The published-matrix step uses the PEER-normalised matrix that Geuvadis distributes \citep{stegle2012}, with sex and population as covariates. Wang et al.\ used this matrix and these covariates in Matrix eQTL \citep{wang2017}. The other steps add, one at a time, a log transform, ten ancestry PCs \citep{price2006}, expression PCs, a rank-based inverse normal transform \citep{beasley2009}, a gene mappability filter and a cross-mappability filter \citep{saha2018}. Each scan was repeated under \nNpermEUR{} (European) or \nNpermALL{} (pooled and Yoruba) permutations of genotypes within population. Each scan was also repeated with \nNmatchedEUR{} sets of SNPs matched to the TE loci for allele frequency in each population.
+
+\begin{table}[tbp]
+\centering
+\caption{The ladder of steps. Corrections from the log step on are cumulative, and the published-matrix step is a side branch. The labels R0 to R6b name the steps in tables and figures. $K$ is the number of expression PCs from a permutation rule (European \nManEURRfourK{}, pooled \nManALLRfourK{}, Yoruba \nManYRIRfourK{}). The published-matrix step was not run in the Yoruba sample, which has one population. The family filter is a variant of the last step, not a step of the ladder.}
+\label{tab:rungs}
+\small
+\begin{tabular}{@{}lp{2.6cm}p{3.2cm}p{3.4cm}p{4.0cm}@{}}
+\toprule
+Label & Name in text & Expression scale & Covariates & Filter or note\\
+\midrule
+R0 & simplest step & raw RPKM & sex & \\
+R1 & log step & $\log_2(\mathrm{RPKM}+1)$ & sex & \\
+R2 & published-matrix step & published PEER-normalised matrix & sex, population label & matrix and covariates of Wang et al.\ \citep{wang2017}\\
+R3 & ancestry-PC step & as R1 & sex, 10 ancestry PCs & \\
+R4 & expression-PC step & as R1 & R3 plus $K$ expression PCs & \\
+R5 & rank-transform step & rank-based inverse normal transform of R1 & as R4, PCs recomputed & \\
+R6a & mappability step & as R5 & as R5 & drop genes with mappability $<0.8$\\
+R6b & cross-mappability step & as R5 & as R5 & R6a, and drop pairs whose gene cross-maps to a gene within 1\,Mb of the locus\\
+R6c & family filter & as R5 & as R5 & R6b, and drop pairs whose gene has exonic sequence of the locus's TE family\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The plain steps of the recipe give hit counts inside the permutation range}
+
+In the European sample the simplest step gave \nLadEURRzeroBhObs{} hits at BH $q<0.05$ (Fig.~\ref{fig:ladder}A, Table~\ref{tab:ladder}). Permutations gave a mean of \nLadEURRzeroBhPermMean{}, with a 95\% interval of \nLadEURRzeroBhPermQzerotwofiveRound{} to \nLadEURRzeroBhPermQninesevenfiveRound{}. The published-matrix step gave \nLadEURRtwoBhObs{} hits. Its permutations gave a mean of \nLadEURRtwoBhPermMean{} and an interval of \nLadEURRtwoBhPermQzerotwofiveRound{} to \nLadEURRtwoBhPermQninesevenfiveRound{}. Both observed counts lie inside the permutation interval. The log step and the ancestry-PC step gave \nLadEURRoneBhObs{} and \nLadEURRthreeBhObs{} hits, also inside their intervals.
+
+In the pooled sample without an ancestry term, the simplest step returned \nLadALLRzeroBhObs{} hits, with a genomic inflation factor of \nLambdaALLRzeroObs{}. Permutation within population keeps the allele frequency of each population, and it gave \nLadALLRzeroBhPermMean{} hits on average (interval \nLadALLRzeroBhPermQzerotwofive{} to \nLadALLRzeroBhPermQninesevenfive{}). A population term removes these hits. Here the TE count was above the matched-SNP mean (\nLadALLRzeroBhMatchedMean{}), the reverse of the adjusted steps. TE genotypes vary less within each population than SNPs of the same frequency (median variance over $2pq$ \nLqALLTEVartwopq{} against \nLqALLSNPVartwopq{}), so population explains more of their variance. This is likely a genotype-quality effect (see below). In the published-matrix step the pooled sample gave \nLadALLRtwoBhObs{} hits, against a permutation mean of \nLadALLRtwoBhPermMean{} (interval \nLadALLRtwoBhPermQzerotwofive{} to \nLadALLRtwoBhPermQninesevenfive{}), and the inflation factor fell to \nLambdaALLRtwoObs{}.
+
+The published-matrix step in the pooled sample uses the same 445 individuals, the same genotype release, the same expression matrix and the same covariates as Wang et al.\ \citep{wang2017}. The locus set and the filters differ. Wang et al.\ kept the 2{,}617 loci with a TE-insertion frequency above 5\% \citep{wang2017}. This study uses insertions and deletions together, with minor allele frequency computed in each sample, and its pooled locus set has \nManALLRzeroLoci{} loci (\nScInsOnlyALLLoci{} insertions only). The insertion-only run of the pooled sample gave \nScInsOnlyALLRtwoBhObserved{} hits at this step, against a permutation mean of \nScInsOnlyALLRtwoBhPermMean{}. This study makes no statement about any single association reported in their paper.
+
+The Yoruba sample has \nSamplesYRI{} samples. Its simplest step gave \nLadYRIRzeroBhObs{} hits against a permutation mean of \nLadYRIRzeroBhPermMean{}. At the ancestry-PC step it gave \nLadYRIRthreeBhObs{} hits against \nLadYRIRthreeBhPermMean{}. In this sample the observed count was at or below the permutation mean at every step.
+
+\begin{figure}[tbp]
+\centering
+\figfile{fig1_ladder.pdf}{\linewidth}
+\caption{Hits at BH $q<0.05$ at each step of the ladder (labels in Table~\ref{tab:rungs}) for TE loci and both controls. Black circles: TE loci. Blue squares with bars: permutation median and 95\% interval (\nNpermEUR{} permutations in A, \nNpermALL{} in B and C). Orange triangles with dashed bars: matched-SNP median and 95\% interval (\nNmatchedEUR{} sets). (A) European sample, $n=\nManEURRzeroN{}$. (B) Pooled sample, $n=\nManALLRzeroN{}$. (C) Yoruba sample, $n=\nManYRIRzeroN{}$, where the published-matrix step was not run. In the European sample the TE count lies inside the permutation interval up to the ancestry-PC step. From the expression-PC step to the mappability step, the European and pooled TE counts lie above the permutation interval and below the matched-SNP interval.}
+\label{fig:ladder}
+\end{figure}
+
+\begin{table}[tbp]
+\centering
+\caption{Hits over all trans pairs at each step (labels in Table~\ref{tab:rungs}). BH: Benjamini--Hochberg $q<0.05$. Bonf.: Bonferroni $0.05/m$, with $m$ the number of trans tests of the scan. Intervals are the 2.5\% and 97.5\% quantiles over replicates. The last column is the share of permutations with at least one Bonferroni hit.}
+\label{tab:ladder}
+\small
+\resizebox{\linewidth}{!}{\input{tables/tab_ladder_main.tex}}
+\end{table}
+
+\subsection{The permutation null is not zero hits}
+
+The permutation null of a trans scan has a wide distribution, and the simplest steps give many hits under it (Fig.~\ref{fig:null}). In the European sample every permutation of the simplest step had at least one Bonferroni hit. The largest hit count of one locus was \nMaxlocusEURRzeroPermMean{} on average over permutations, and up to \nMaxlocusEURRzeroPermMax{}. So a single locus with many targets, often read as a trans hotspot \citep{breitling2008}, is common under this null. The observed largest count of one locus was \nMaxlocusEURRzeroObs{}.
+
+At the strict end of the ladder the mean count falls below one, but it does not reach the nominal level. After the rank transform, \nPerEURRfiveShareGeoneBonfPct{}\% of European permutations had at least one Bonferroni hit (95\% interval \nPerEURRfiveBonfLoPct{}\% to \nPerEURRfiveBonfHiPct{}\%). In the pooled and Yoruba samples the shares were \nPerALLRfiveShareGeoneBonfPct{}\% and \nPerYRIRfiveShareGeoneBonfPct{}\%. With both mappability filters they were \nPerEURRsixbShareGeoneBonfPct{}\%, \nPerALLRsixbShareGeoneBonfPct{}\% and \nPerYRIRsixbShareGeoneBonfPct{}\%. A Bonferroni test with valid p-values has a family-wise error of at most 5\%, so the nominal p-values are not calibrated in the far tail. A plausible cause is that a sparse genotype vector against a heavy-tailed residual gives a correlation whose permutation tail is heavier than the $t$ distribution. This study did not characterise the loci and genes of the permutation hits.
+
+The empirical family-wise threshold, the 5\% point of the minimum p-value over permutations \citep{churchill1994}, makes this concrete. In the simplest European step it is \nPerEURRzeroEmpthr{}, against a Bonferroni threshold of \nPerEURRzeroBonfthr{}. At its own empirical threshold, the simplest step keeps \nPerEURRzeroObsemp{} hit and the published-matrix step keeps \nPerEURRtwoObsemp{}. After the rank transform the empirical threshold is \nPerEURRfiveEmpthr{}, and \nPerEURRfiveObsemp{} TE pairs pass it (Table~\ref{tab:S_permerr}).
+
+\begin{figure}[tbp]
+\centering
+\figfile{fig2_null_structure.pdf}{\linewidth}
+\caption{Structure of the permutation null in the European sample ($n=\nManEURRzeroN{}$, \nNpermEUR{} permutations per step, labels in Table~\ref{tab:rungs}). (A) Share of permutations with zero BH hits and share with at least one Bonferroni hit, with 95\% Clopper--Pearson intervals. (B) Distribution of the total BH hit count over permutations for the simplest, published-matrix and rank-transform steps, with the observed TE count marked. (C) Distribution over permutations of the largest BH hit count of a single locus, simplest step against the rank-transform step. Even at the strictest step the share of permutations with a Bonferroni hit stays above 5\%, and in the simplest step a single locus often collects many hits by chance.}
+\label{fig:null}
+\end{figure}
+
+\subsection{After hidden-factor adjustment, most remaining pairs are long-range cis or cross-mapping candidates}
+
+Expression PCs and the rank transform bring the permutation count close to zero. The TE count stays above it. In the European sample after the rank transform, permutations gave \nLadEURRfiveBhPermMean{} BH hits on average and the TE loci gave \nLadEURRfiveBhObs{}. The pooled sample gave \nLadALLRfiveBhObs{} against \nLadALLRfiveBhPermMean{}. The Yoruba sample gave \nLadYRIRfiveBhObs{}.
+
+Of the \nResEURRfiveN{} European pairs, \nResEURRfiveSame{} have the locus and the gene on the same chromosome, more than 1\,Mb apart. All but one lie in three regions of long-range linkage disequilibrium or inversion polymorphism: 17q21.31 (\nResLrrcNloci{} loci with \textit{LRRC37A3}, gene mappability \nResLrrcMap{}), the HLA region (\textit{DSE}, \textit{HCG4P7}) and 8p23.1 (\textit{BLK}). The other is \textit{NPIPL2} on chromosome 16. Of the \nResEURRfiveInter{} inter-chromosomal pairs, \nResEURRfiveInterPseudo{} have a pseudogene as target, with gene mappability from \nResEURRfivePseudoMapmin{} to \nResEURRfivePseudoMapmax{}. The gene mappability filter removes \nResEURRfiveMap{} of the \nResEURRfiveN{} pairs, and the cross-mappability filter removes \nResEURRfiveCmap{}, including all \nResEURRfiveMap{} that the first filter removes. \nResEURRfiveOtherarm{} of the \nResEURRfiveN{} pairs are also hits in another sample, as expected for cis effects and alignment artefacts that do not depend on the sample.
+
+Neither filter removes the other \nResEURRfiveNeither{} pairs. One is the Alu locus at 8p23.1 with \textit{BLK}, on the same chromosome about \nBlkDistMb{}\,Mb away ($p={}$\nResTwoBlkP{}). The other is an Alu locus on chromosome 13 with \textit{VASN} on chromosome 16 ($p={}$\nResTwoVasnP{}). \textit{VASN} is a protein-coding gene with mappability \nResTwoVasnMap{}, the cross-mappability filter keeps the pair, and the locus fails Hardy--Weinberg equilibrium. Both pairs are still tested with both filters. They fall below the BH cut-off only because the test family shrinks: the \textit{VASN} pair at the mappability step and the \textit{BLK} pair at the cross-mappability step. Neither pair passes the empirical family-wise threshold of the cross-mappability step (\nPerEURRsixbEmpthr{}) or of the rank-transform step. These two pairs are candidates that this study neither confirms nor refutes.
+
+With both filters, no TE pair passed BH or Bonferroni in the main locus set of any sample (Table~\ref{tab:residual}). At the rank-transform step, permutations gave \nSplitEURRfiveSamePermMean{} same-chromosome hits on average in the European sample, against \nSplitEURRfiveSameObserved{} for the TE loci. A run that excluded all loci and genes in the three regions gave \nNoregEURRfiveObserved{} European hits at this step instead of \nLadEURRfiveBhObs{}, and 0 with both filters. In the pooled sample, \nResALLRfiveNeither{} of the \nResALLRfiveN{} pairs at the rank-transform step are removed by neither filter.
+
+Variant runs with smaller test families keep a few pairs with both filters. The insertion-only and the HWE-filtered runs of the pooled sample each kept \nScInsOnlyALLRsixbBhObserved{} BH hits and \nScInsOnlyALLRsixbBonfObserved{} Bonferroni hit. Their permutation means were \nScInsOnlyALLRsixbBhPermMean{} and \nScHweFilteredALLRsixbBhPermMean{}. The Bonferroni hit is the \textit{BLK} pair ($\log_{10}p=\nBlkALLLogp{}$ in the pooled sample). The other pair is an Alu insertion on chromosome 11 with a chromosome 6 pseudogene (RP5-933K21.2) whose mappability is \nResRpfiveMap{}. The pooled high-quality subset kept \nHqALLRsixbObserved{} BH hit with both filters. These counts are of the same order as the permutation means.
+
+\begin{table}[tbp]
+\centering
+\caption{Observed TE hits at BH $q<0.05$ after hidden-factor adjustment, with the permutation mean in parentheses, for the main locus set and six variants (step labels in Table~\ref{tab:rungs}). The split columns divide the main hit list. The region run drops loci and genes in the extended HLA region, 8p23.1 and 17q21.31. The high-quality subset keeps loci in HWE with a tagging SNP ($r^2\ge0.8$ within 50\,kb). Variant runs have their own BH family.}
+\label{tab:residual}
+\small
+\resizebox{\linewidth}{!}{\input{tables/tab_residual.tex}}
+\end{table}
+
+\subsection{Matched SNPs give more hits than TE loci after adjustment, and TE genotype quality is the likely reason}
+
+From the expression-PC step on, the frequency-matched SNPs gave more hits than the TE loci in every sample (Fig.~\ref{fig:ladder}). In the European sample after the rank transform the matched mean was \nLadEURRfiveBhMatchedMean{} (interval \nLadEURRfiveBhMatchedQzerotwofive{} to \nLadEURRfiveBhMatchedQninesevenfive{}), against \nLadEURRfiveBhObs{} for TE loci. With both filters the matched mean was \nLadEURRsixbBhMatchedMean{} and the TE count was 0. The largest count of one SNP averaged \nMaxlocusEURRfiveMatchedMean{} per set after the rank transform, against \nMaxlocusEURRfiveObs{} for the TE loci.
+
+The TE genotypes are of lower quality than the SNP genotypes (Fig.~\ref{fig:quality}). The median ratio of observed to expected heterozygosity was \nLqEURTEHet{} for European TE loci and \nLqEURSNPHet{} for matched SNPs. \nLqEURTEHetonetwo{}\% of TE loci had a ratio above 1.2, against \nLqEURSNPHetonetwo{}\% of SNPs. \nLqEURTEHwe{}\% of TE loci failed Hardy--Weinberg equilibrium at $p<10^{-3}$ in at least one population \citep{wigginton2005}, against \nLqEURSNPHwe{}\% of SNPs. The median best $r^2$ with a SNP of the pool within 50\,kb was \nLqEURTERtwo{} for TE loci and \nLqEURSNPRtwo{} for SNPs. These patterns are consistent with genotype error in TE calls imputed from low-coverage sequence.
+
+Most hits at the adjusted steps come from cis effects that reach the gene through long-range linkage or cross-mapping. A noisier genotype that tags its region less well gives fewer such hits. The high-quality TE subset has \nLqEURNhq{} European loci in HWE with a tagging SNP, and its SNPs are matched by quality as well as frequency. After the rank transform, its TE count was \nHqEURRfiveObserved{} and the matched mean \nHqEURRfiveMatchedMean{} (interval \nHqEURRfiveMatchedQzerotwofive{} to \nHqEURRfiveMatchedQninesevenfive{}). These data cannot separate genotype error from TE biology. The matched-SNP control therefore bounds what real cis-mediated or cross-mapping signal looks like at the frequency of the TE loci. It is not a clean negative control.
+
+\begin{figure}[tbp]
+\centering
+\figfile{fig3_quality.pdf}{\linewidth}
+\caption{Genotype quality of TE loci and matched SNPs in the European sample. (A) Ratio of observed to expected heterozygosity, \nManEURRzeroLoci{} TE loci against matched SNPs of ten sets pooled. (B) Best $r^2$ with a SNP of the \nPoolFracPct{}\% pool within 50\,kb, same groups. (C) Ladder (labels in Table~\ref{tab:rungs}) for the high-quality TE subset (\nLqEURNhq{} loci) with its own permutation and quality-matched SNP controls. TE loci show heterozygote excess and weaker tagging, and in the high-quality subset the TE count moves into the matched-SNP range.}
+\label{fig:quality}
+\end{figure}
+
+\subsection{No enrichment of the locus's own family in the exons of target genes}
+
+If TE-derived reads in target genes drove the hits, the targets of a locus of family F would carry exonic F sequence more often than other genes. They did not. In the European sample no family at any step had a one-sided Fisher p-value below 0.05 (smallest \nEnrEURMinp{}). In the simplest step, \nEnrEURRzeroAluNF{} of \nEnrEURRzeroAluNgenes{} Alu target genes carried exonic Alu sequence (\nEnrEURRzeroAluShare{}\%), against \nEnrEURRzeroAluUniverse{}\% of all genes. The hit counts at the adjusted steps are small, so the test has little power there. The family filter (Table~\ref{tab:rungs}) gave 0 BH hits in the European and Yoruba samples. In the pooled sample it gave \nRsixcALLRsixcBh{}, because its test family is smaller than with both filters.
+
+\subsection{An analytical predictor of the false-hit count}
+
+An analytical predictor of the same counts uses only the genotype and expression matrices and the covariates (Methods). It sums, over all trans pairs, the tail probability of the within-population permutation law of the correlation.
+
+\paragraph{First version, tested blind.} The first version used a two-moment tail law for the correlation with an exact permutation kurtosis. Its predictions for all samples and steps were computed from the scan inputs and committed before the comparison with the permutations (Methods). A test passes when the predicted mean lies within the 2.5--97.5\% interval of the permutation counts. There were \nVtwoTotalAllN{} tests, one for each sample, step and threshold. The first version passed \nVtwoTotalAllVonepass{} (European \nVonePassEUR{} of \nVoneCellsEUR{}, pooled \nVonePassALL{} of \nVoneCellsALL{}, Yoruba \nVonePassYRI{} of \nVoneCellsYRI{}). It predicted the structure-driven count in the pooled sample and the genomic inflation factor (Supplementary Section S1).
+
+The first version failed in the far tail on raw-scale and published-matrix expression. At the Bonferroni threshold of the European published-matrix step it predicted \nVoneEURRtwoBonferroniPred{} against a permutation mean of \nVoneEURRtwoBonferroniPerm{}. In the Yoruba log step it predicted \nVoneYRIRoneBonferroniPred{} against \nVoneYRIRoneBonferroniPerm{}. The permutation law of the correlation for a sparse dosage against a heavy-tailed gene is one-sided and bounded. A symmetric two-moment law drops its skewness and its support bound (Supplementary Section S3). The predicted spread was also wrong (Table~\ref{tab:S_cells}).
+
+\paragraph{Revised version, developed on the European sample and tested on the pooled and Yoruba samples.} The revised version was built after the comparison above was known. It replaces the two-moment tail by a saddlepoint approximation of the permutation law \citep{daniels1954,lugannani1980,robinson1982,skovgaard1987,davison1988}, with the exact support bound. It was tuned on the European sample (Methods). The pooled sample contains the \nSamplesALLMinusYRI{} European development samples (\nSamplesSharedPct{}\% of its \nSamples{}). A pass there therefore shows transfer to a design with strong population structure, not to new individuals. Only the \nSamplesYRI{} Yoruba samples are fully independent of the development.
+
+Table~\ref{tab:model} and Fig.~\ref{fig:model}A give the results. In the European development sample the revised version passed \nVtwoEURAllPass{} of \nVtwoEURAllN{} tests. This is a fit, not a test. In the pooled sample it passed \nVtwoALLAllPass{} of \nVtwoALLAllN{} tests, and \nVtwoALLNzPass{} of the \nVtwoALLNzN{} tests whose permutation interval is not $[0,0]$ or $[0,1]$. The ratio of predicted to permutation mean there was \nRatALLOneeZerosixVtwoRatioMin{} to \nRatALLOneeZerosixVtwoRatioMax{} at $p<10^{-6}$ and \nRatALLOneeZeroeightVtwoRatioMin{} to \nRatALLOneeZeroeightVtwoRatioMax{} at $p<10^{-8}$.
+
+In the Yoruba sample the revised version did no better than the first version. It passed \nVtwoYRIAllPass{} of \nVtwoYRIAllN{} tests, and the first version passed \nVtwoYRIAllVonepass{}. Up to the ancestry-PC step it passed \nVtwoYRIPlainPass{} of \nVtwoYRIPlainN{}, against \nVtwoYRIPlainVonepass{} for the first version. From the expression-PC step on it passed \nVtwoYRIAdjPass{} of \nVtwoYRIAdjN{}, against \nVtwoYRIAdjVonepass{}. There it overpredicts by \nVtwoYRIFailRatioMin{} to \nVtwoYRIFailRatioMax{} times. These steps have \nManYRIRfourQ{} covariates for \nManYRIRfourN{} samples. The likely cause is the approximation for the dependence between the numerator and the norm of the correlation, which was developed where covariates take a much smaller share of the samples. This cause was not verified.
+
+The spread is less accurate than the mean (Supplementary Section S1).
+
+\begin{table}[tbp]
+\centering
+\caption{Acceptance test of the predictor. A test (sample, step, threshold) passes when the predicted mean lies in the 2.5--97.5\% interval of the permutation counts. Informative tests exclude those whose interval is $[0,0]$ or $[0,1]$. Ratios are the range over steps of the predicted over the permutation mean. The European sample was used to develop the revised version, so its pass count is a fit. The pooled sample contains the \nSamplesEUR{} European samples, and only the Yoruba samples are new individuals.}
+\label{tab:model}
+\small
+\resizebox{\linewidth}{!}{\input{tables/tab_model.tex}}
+\end{table}
+
+\subsection{Where the false hits come from}
+
+The revised version splits the predicted mean count into four parts (Methods, equation~1): the nominal count $Np$, the within-population variance term, the shared-structure shift and the heavy-tail term. Fig.~\ref{fig:model}B shows the split at $p<10^{-8}$. In the simplest European step the predicted mean was \nDecEURRzeroMean{}, and the heavy-tail term was \nDecEURRzeroHeavyPct{}\% of it. In the published-matrix step the heavy-tail term was \nDecEURRtwoHeavyPct{}\%. The heavy-tail term is the largest part in the European sample up to the expression-PC step. After the rank transform the nominal count is the largest part (\nDecEURRfiveNominalPct{}\% of a predicted \nDecEURRfiveMean{}). In the simplest pooled step the shared-structure shift was \nDecALLRzeroShiftPct{}\% of a predicted \nDecALLRzeroMean{}.
+
+Once a population term or ancestry PCs remove the shift, the within-population variance term is the largest part in the pooled sample. It was \nDecALLRtwoCentralPct{}\% of the predicted count in the published-matrix step (\nDecALLRtwoCentral{} of \nDecALLRtwoMean{}), \nDecALLRthreeCentralPct{}\% at the ancestry-PC step and \nDecALLRfourCentralPct{}\% at the expression-PC step. This term is the excess of the two-moment tail at zero shift over the nominal level. It comes from the variance of the permutation statistic summed over populations, which differs from the nominal variance when populations of different size and spread are pooled. So in a single-ancestry sample the false hits of the plain steps come from heavy tails. In a pooled sample they come from the structure shift without an ancestry term, and from the within-population variance term with one.
+
+\begin{figure}[tbp]
+\centering
+\figfile{fig4_model.pdf}{\linewidth}
+\caption{The analytical predictor against permutations. (A) Predicted against permutation mean count for every test of the acceptance test (\nVtwoTotalAllN{} tests: three samples, all steps, four thresholds), first version (open grey) and revised version (filled black), with a factor-2 band. The pooled sample contains the European development samples. (B) The four parts of the revised predicted count at $p<10^{-8}$ by step (labels in Table~\ref{tab:rungs}): nominal count, within-population variance term, shared-structure shift and heavy-tail term, for the European and pooled samples. Negative parts are drawn at zero, and the axis is symmetric-logarithmic. The revised version lies close to the diagonal except in the Yoruba sample. The heavy-tail term dominates the plain European steps, the shift dominates the plain pooled steps without an ancestry term, and the within-population variance term dominates the pooled steps with one.}
+\label{fig:model}
+\end{figure}

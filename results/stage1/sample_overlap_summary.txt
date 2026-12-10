@@ -1,0 +1,31 @@
+Geuvadis individuals in sdrf (unique assays): 462
+... in GD462 matrix header: 462
+... with phase 3 panel genotype: 445
+Geuvadis without phase3 genotype: HG00104,HG00124,HG00134,HG00135,HG00152,HG00156,HG00247,HG00249,HG00312,HG00359,HG00377,NA07346,NA11993,NA18487,NA19150,NA20537,NA20816
+By population x sex (overlap):
+sex  female  male  All
+pop                   
+CEU      44    45   89
+FIN      56    36   92
+GBR      43    43   86
+TSI      44    47   91
+YRI      49    38   87
+All     236   209  445
+Sex per sdrf vs panel mismatches: 0
+Lab x pop (overlap):
+lab    1   2   3   4   5   6   7  All
+pop                                  
+CEU   23  17  13  11   5   9  11   89
+FIN   24  20  13  17   9   4   5   92
+GBR   16  18   9  11  12  10  10   86
+TSI   23  19  13  14   9   7   6   91
+YRI   21  18  13  10   7  10   8   87
+All  107  92  61  63  42  40  40  445
+Read length (overlap): {'75': 445}
+Lab counts (overlap): {'1': 107, '2': 92, '3': 61, '4': 63, '5': 42, '6': 40, '7': 40}
+Related-individual list (1000G 20140625) rows: 31; of which in overlap: 0
+Empty DataFrame
+Columns: [Sample, Population, Gender, Reason for exclusion]
+Index: []
+Pairs where both members are in overlap:
+

@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\title{Errata to ``A null model for the number of false trans hits in a naive TE-eQTL scan'' (v1)}
+\author{Stage 3b, te-eqtl-null repository}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+
+\noindent These errata correct statements in \texttt{derivation/null\_model.tex} (v1, the version
+used for the blind predictions of commit \texttt{1f4a622}) and in \texttt{results/stage3/STAGE3\_NOTE.md}.
+They do not change the blind predictions (\texttt{results/stage3/predictions.tsv}), the code that made
+them (\texttt{src/nullmodel.py}) or the comparison (\texttt{results/stage3/comparison*.tsv}); those files
+stay as committed. Each item gives the place, the wrong statement, the correct statement and the
+evidence. Finding numbers refer to the independent referee report
+\texttt{docs/reviews/stage3\_derivation\_review.md}; numbers quoted from that report are marked
+``(referee)''. Model errors that are not only statements (findings 1, 3, 4, 5) are listed in
+Section~\ref{sec:model} and are addressed by the post hoc revision v2
+(\texttt{derivation/null\_model\_v2.tex}), which is not part of the blind test.
+
+\section{Statement errata}
+
+\paragraph{E1 (finding 2). Odd Hermite terms; Proposition 2, Approximation P2, Limit 4.}
+\emph{Wrong:} ``$c_k = 0$ for odd $k$'' is used for every pair, and Limit 4 says that P2 ``overstates
+the variance when structure dominates (many large $\mu_{jg}$)''.
+\emph{Correct:} $c_k = 2\phi(c)He_{k-1}(c)$ (even $k$), $c_k = 0$ (odd $k$) holds only for an
+unshifted pair. For a pair with standardised shift $m_{jg} = \sqrt{d}\,\mu_{jg}/\sigma_{jg}$ the
+indicator $f(z)=\mathbf 1\{|m+z|>c\}$ has
+\[
+c_1 = \E[f(Z)Z] = \phi(c-m)-\phi(c+m) \neq 0 ,
+\]
+and the count gets the variance term
+$\big\|\sum_{jg}c_{1,jg}\,u_jw_g^\top\big\|_F^2$ (the $k=1$ term of the Hermite expansion, with $u_j$ and
+$w_g$ the complement directions). Under the rotation law this term is exact; it has no isotropic part
+to correct. P2 treats the structural excess as Poisson and so \emph{understates} the variance where
+structure dominates: for ALL R0 the $k=1$ term alone gives sd 2671 / 1226 / 800 at
+$10^{-6}$ / $10^{-8}$ / Bonferroni, against a permutation sd of 2736 / 1293 / 875 and a v1 model sd of
+420 / 330 / 284 (referee, Section D5). Limit 4 should read: ``P2 ignores the $k=1$ (shift) term of the
+variance and understates the variance when structure dominates.''
+
+\paragraph{E2 (finding 6). Point mass at zero of the BH count (Section 7 of v1).}
+\emph{Wrong:} ``Positive dependence of the kind in Lemma 3 keeps $P(R>0)$ at or below about
+$\alpha$ \dots\ So under a structure-free null the BH count is zero in at least about 95\% of runs.''
+\emph{Correct:} the test correlations $\rho^G_{jj'}\rho^Y_{gg'}$ take both signs and the tests are
+two-sided, so positive regression dependence (PRDS) is not established and the Simes bound does not
+apply. In the stage 2 within-population permutations the BH count is zero in 0.905 (EUR R5),
+0.83 (ALL R5) and 0.87 (YRI R5) of runs, and the Bonferroni count has the same zero frequencies
+(referee, Section A, step 1.19). So $P(R>0)$ exceeds $\alpha$ at the rungs closest to a structure-free
+null: the far-tail per-test $p$-values are anti-conservative under the permutation law, not only
+dependent. The v1 Monte Carlo did not use the wrong sentence; only the text is affected. The
+sentence should read: ``We have no bound on $P(R>0)$ for this scan; it is taken from the model
+Monte Carlo.''
+
+\paragraph{E3 (finding 7). Higher Hermite terms (Section 4.2 of v1, after Lemma 4, and the end of
+Approximation P3).}
+\emph{Wrong:} ``Terms with $k\ge4$ keep the Gaussian form; their own isotropic parts are $O(1/d)$
+smaller'' and ``The series is used only for the cross-locus part, which is dominated by its $k=2$
+term.''
+\emph{Correct:} the $k=4$ cross-locus term in its Gaussian form is of the same order as the Haar
+$k=2$ term, and most of it is the isotropic locus baseline $3/d^2$ per pair, the same artefact that
+Lemma 4 removes at $k=2$. EUR R1: $k=4$ term 7.46 against 10.46 ($k=2$) at $10^{-6}$, and 0.0028 against
+0.0019 at $10^{-8}$; 72\% of the $k=4$ term is the isotropic baseline (referee, Section A, step 1.14b).
+In hit units these variances are small (sd below 4 hits against a permutation sd of 50 at EUR R1
+$10^{-6}$), so the v1 predictions change little; the statement is wrong as written. Correct form:
+``The $k=4$ term keeps the Gaussian form, which includes an isotropic baseline of the same order as
+the $k=2$ term; we do not correct it.''
+
+\paragraph{E4 (finding 8). Which rates the frailty multiplies (Approximation P3).}
+\emph{Wrong:} the frailty $\varepsilon(p)$ ``multiplies all central rates'', with
+$\Lambda=\sum_j\lambda^0_j$ and $\lambda^0_j$ the Layer 1 central rate plus the Layer 2 excess (as
+defined in P2).
+\emph{Correct (what the blind code does):} the frailty multiplies only the Gaussian (Layer 1)
+part of the central rate; the Layer 2 excess is added without frailty, and $\Lambda$, $S_2$ in the
+variance identity are built from the Layer 1 central rates only (\texttt{src/nullmodel.py} lines 660--662,
+716, 739, 743; changed in commit \texttt{0a097d8}, before the blind commit; the tex was not updated).
+The hotspot multiplier $M$ is still applied to the Layer 2 excess (line 739); that is a model error,
+see M2 below.
+
+\paragraph{E5 (finding 9). What the tested mean is (Section 6 table, and ``When P1 fails'').}
+\emph{Wrong:} the summary table lists ``$\E H(p)$, perm/structured: exact under A1'' and the note
+calls Layer 1 ``exact''; ``When P1 fails'' names only genes with $B_4\to1$.
+\emph{Correct:} the mean that was tested (\texttt{pred\_mean}) is the Layer 1 mean \emph{plus} the
+Layer 2 kurtosis excess (\texttt{src/nullmodel.py} lines 655--657), and the excess is 98--99\% of the
+predicted mean at $10^{-8}$ and Bonferroni in R0--R3 (referee, from
+\texttt{results/stage3/blind\_run/parts/*\_locus.npz}). Only the Layer 1 part is exact under A1, and
+only for the sphere law with fixed population projections (not for the within-population permutation
+law, see M4). P1 fails broadly, not only for $B_4\to1$: for gene kurtosis above about 10 at $n=358$ and for
+almost every gene at $n=87$ (referee, Sections D2 and D5).
+
+\paragraph{E6 (finding 11). Claims of the stage 3 note (\texttt{results/stage3/STAGE3\_NOTE.md}).}
+\begin{itemize}
+\item ``62 of 92 cells pass'' is correct but needs its baseline: 37 of the 92 permutation intervals
+contain 0, and 32 of the 62 passes are in such cells; $N\times p$ alone passes 32 of the 69
+fixed-threshold cells; the free null (no structure) passes 52 of 92, and every cell the free null
+passes the perm model passes too. The informative passes are the 8 cells of ALL R0/R1 (ratios
+0.93--1.01) and $p<10^{-6}$ (20 of 23 arm-rungs, ratios 0.82--1.27) (referee, Section E).
+\item ``It predicts the mean, the spread and $P(\text{count}=0)$'': the spread is not predicted
+(model sd / permutation sd from 0.10 to 62), and $P(\text{count}=0)$ agrees in one quoted cell (EUR R5
+BH, 0.905 vs 0.905) but not in general (ALL R5 BH 0.915 vs 0.83; YRI R5 0.731 vs 0.87).
+\item ``perm: the law of a within-population permutation'': it is the sphere law with population
+projections held fixed and unstratified kurtosis moments (M4).
+\item ``YRI \dots\ The heavy-tail correction is too strong at this sample size'': the correction has
+the wrong shape (one-sided, bounded law approximated by a symmetric polynomial tail), not only the
+wrong size; at $10^{-6}$ the same layer is too weak for moderately heavy genes (M1, M3).
+\item ``The direction matches the failure \dots\ named in BLIND.md'': BLIND.md named R0 and R2; R1, R3
+and R4 also fail.
+\item ``I cannot explain why the model is a little low at $10^{-6}$'' and ``I did not find out why
+the heavy-tail layer overshoots'': both are explained by M1 and M3 below.
+\end{itemize}
+Recommended plain statement of the v1 result (referee, Section E): ``Given the genotype and expression
+matrices and the covariates, the model predicts the mean number of false trans hits of a naive scan
+from the projections of genotypes and genes on the population (and PC) axes. Where ancestry structure
+dominates the hit count, this mean and the genomic inflation factor agree with within-population
+permutations to within a few percent, without the model seeing any scan. At $p<10^{-6}$ the mean is
+within 20\% in 20 of 23 arm-rungs, usually a little low. The model does not predict the far tail
+($p<10^{-8}$, Bonferroni) or BH counts when expression is on a raw or log scale: there it overpredicts
+2- to 14-fold, because the permutation law of a correlation between a rare variant and a skewed,
+outlier-prone gene is one-sided and bounded, which a symmetric two-moment tail approximation cannot
+represent. Its predicted spread of the count is not reliable, too small by up to 10-fold where
+structure is strong and too large by up to 60-fold where heavy-tailed genes dominate. After a
+rank-based inverse normal transform, the predictions agree with permutations at all thresholds, but
+there the counts are too small for the comparison to discriminate.''
+
+\paragraph{E7 (finding 13, cosmetic).}
+(a) The reference value $\E\sum_iu_i^4$ for $u$ uniform on the \emph{centred} unit sphere of
+$\mathbb R^n$ is $3(n-1)/(n(n+1))$, not $3/(n+2)$ (difference $6/(n(n+1)(n+2))$, negligible).
+(b) The relative error of a $(\mu,\sigma)$ grid cell is up to about 2.6\% ($\mu$ step) and about 8\%
+($\sigma$ step) for one pair at a cell edge, not ``below 1\%''; summed over pairs it is below 0.2\%.
+(c) The threshold grid is 56 log-spaced points up to 0.05 plus 41 linear points in 0.25--0.75, not a
+log grid to 0.75; BH uses only $t\le\alpha$.
+(d) The inflated Sobol coordinate is $(q-Q/4)\bmod K$, not $q\bmod K$; the code comment ``half \dots\
+bounded by 2'' should read ``one quarter plain \dots\ bounded by 4''.
+(e) The cross-locus Haar term removes within-LD-cluster pairs from $\sum\rho^2$ but subtracts the
+isotropic baseline $m(m-1)/d$ of all pairs: a small negative bias.
+(f) \texttt{p\_locus\_zero} ignores the frailty.
+
+\section{Model errors addressed by v2 (not statement errata)}\label{sec:model}
+\begin{description}
+\item[M1 (finding 1).] Approximation P1 is the wrong family for the tail it models. The permutation law
+of $r$ for a sparse dosage against a skewed, outlier-prone gene is one-sided, bounded and lumpy; a
+symmetric Pearson VII fitted to $(A_4,B_4)$ puts half of its mass on the side where almost no
+permutation hits occur and has a polynomial tail beyond the reachable maximum of $r$.
+\item[M2 (finding 3).] P2 multiplies the Layer 2 excess by the hotspot multiplier $M$, which was
+derived for the Beta law of a structure-free locus; at $10^{-8}$ and Bonferroni this makes the
+predicted sd up to about 60 times too large.
+\item[M3 (finding 4).] P1 drops the third moment. The exact permutation third moment is
+$\E r^3 = nA_3B_3/((n-1)(n-2))$ for centred unit vectors $a$, $b$ with $A_3=\sum a_i^3$,
+$B_3=\sum b_i^3$ (referee, checked by enumeration; rederived in the v2 tex, Lemma 2). In a two-sided
+tail the $\kappa_3^2He_5/72$ term survives and exceeds the $\kappa_4$ term for sparse loci against
+skewed genes at $z\approx4.9$, which explains the shortfall at $10^{-6}$ for moderately heavy genes.
+\item[M4 (finding 5).] ``perm'' was not stratified: the kurtosis moments and Lemma 3 are those of one
+unrestricted permutation, and the population projections are held fixed after residualisation,
+whereas the stage 2 permutation permutes raw dosages within population and then residualises.
+\end{description}
+
+\end{document}

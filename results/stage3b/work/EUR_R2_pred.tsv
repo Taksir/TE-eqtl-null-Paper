@@ -1,0 +1,5 @@
+arm	rung	threshold	p_cut	n_tests	pred_mean	pred_mean_se	pred_mean_mc	pred_sd	q025	q50	q975	p_zero	max_locus_mean	max_locus_q50	max_locus_q975	loci_hit_mean	nominal_Np	central	shift_excess	heavy_excess	lambda_gc_pred	bh_meanfield
+EUR	R2	bonferroni	6.03471e-10	82853970	10.1193	0.263547	10.081	4.05693	4	10	19	0	2.1645	2	6	8.534	0.05	0.10833	0	10.011	1.00453	
+EUR	R2	1e-06	1e-06	82853970	474.665	4.20697	474.319	52.7927	394.95	469	597	0	30.479	23	95.025	285.498	82.854	98.2833	0	376.382	1.00453	
+EUR	R2	1e-08	1e-08	82853970	49.1219	2.37301	49.544	14.52	30	48	79.025	0	7.869	6	25.05	32.27	0.82854	1.28977	0	47.8321	1.00453	
+EUR	R2	BH0.05		82853970	133.759	1.20694	133.759	53.9759	63	125	262	0									1.00453	133

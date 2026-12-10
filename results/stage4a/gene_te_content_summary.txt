@@ -1,0 +1,33 @@
+== arm EUR: 23633 scan genes (R5 gene table); genes with exon_len > 0: 23633
+  genes with >0 exon bases: ALU:9092 L1:4859 SVA:57 YALU:1636 YL1:144 YSVA:44 ANY:15088
+  genes with >0 utr5 bases: ALU:1317 L1:643 SVA:11 YALU:176 YL1:22 YSVA:8 ANY:3759
+  genes with >0 utr3 bases: ALU:4112 L1:1791 SVA:20 YALU:631 YL1:37 YSVA:16 ANY:7640
+  genes with >0 cds bases: ALU:1407 L1:708 SVA:10 YALU:148 YL1:18 YSVA:7 ANY:3844
+== arm ALL: 23633 scan genes (R5 gene table); genes with exon_len > 0: 23633
+  genes with >0 exon bases: ALU:9092 L1:4859 SVA:57 YALU:1636 YL1:144 YSVA:44 ANY:15088
+  genes with >0 utr5 bases: ALU:1317 L1:643 SVA:11 YALU:176 YL1:22 YSVA:8 ANY:3759
+  genes with >0 utr3 bases: ALU:4112 L1:1791 SVA:20 YALU:631 YL1:37 YSVA:16 ANY:7640
+  genes with >0 cds bases: ALU:1407 L1:708 SVA:10 YALU:148 YL1:18 YSVA:7 ANY:3844
+== arm YRI: 23633 scan genes (R5 gene table); genes with exon_len > 0: 23633
+  genes with >0 exon bases: ALU:9092 L1:4859 SVA:57 YALU:1636 YL1:144 YSVA:44 ANY:15088
+  genes with >0 utr5 bases: ALU:1317 L1:643 SVA:11 YALU:176 YL1:22 YSVA:8 ANY:3759
+  genes with >0 utr3 bases: ALU:4112 L1:1791 SVA:20 YALU:631 YL1:37 YSVA:16 ANY:7640
+  genes with >0 cds bases: ALU:1407 L1:708 SVA:10 YALU:148 YL1:18 YSVA:7 ANY:3844
+
+== EUR scan genes, distribution of exonic bases and exonic fraction among genes with >0 bases
+family	n_genes>0	bases_median	bases_q25	bases_q75	bases_max	frac_median	frac_q75	frac_q95	frac_max
+ALU	9092	299	142	552	6073	0.0690	0.1232	0.2645	1.0000
+L1	4859	195	86	440	6294	0.0421	0.1015	0.2983	1.0000
+SVA	57	277	118	877	2234	0.0938	0.2069	0.5940	0.8581
+YALU	1636	274	108	302	1083	0.0375	0.0642	0.1379	0.6961
+YL1	144	162	99	372	2969	0.0372	0.0886	0.2427	1.0000
+YSVA	44	399	140	1018	2234	0.1362	0.2193	0.6149	0.8581
+ANY	15088	438	186	916	9237	0.1200	0.2305	0.5086	1.0000
+
+== EUR scan genes by gene_type, share with exonic bases > 0 (ALU, L1, SVA)
+IG_V_gene	n=114	ALU 0.000	L1 0.009	SVA 0.000
+antisense	n=1447	ALU 0.334	L1 0.191	SVA 0.003
+lincRNA	n=1148	ALU 0.458	L1 0.346	SVA 0.006
+processed_transcript	n=475	ALU 0.505	L1 0.267	SVA 0.002
+protein_coding	n=15236	ALU 0.478	L1 0.246	SVA 0.003
+pseudogene	n=4822	ALU 0.090	L1 0.049	SVA 0.001

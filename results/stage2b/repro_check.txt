@@ -1,0 +1,10 @@
+main variant re-run vs results/stage2/scan_summary.tsv: 5423 scans compared; number of scans with a different value: {'all_hits_bh': 0, 'all_hits_bonf': 0, 'all_hits_p1e6': 0, 'all_hits_p1e8': 0, 'n_tests': 0}
+  EUR observed: main scans re-run 8
+  EUR perm: main scans re-run 1600
+  EUR matched: main scans re-run 800
+  ALL observed: main scans re-run 8
+  ALL perm: main scans re-run 800
+  ALL matched: main scans re-run 800
+  YRI observed: main scans re-run 7
+  YRI perm: main scans re-run 700
+  YRI matched: main scans re-run 700

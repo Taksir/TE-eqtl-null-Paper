@@ -1,0 +1,3 @@
+EUR R6b re-run vs stage 2 scan_summary on ['n_tests', 'all_hits_bh', 'all_hits_bonf', 'all_hits_p1e6', 'all_hits_p1e8', 'all_loci_bh', 'lambda_gc']: identical
+ALL R6b re-run vs stage 2 scan_summary on ['n_tests', 'all_hits_bh', 'all_hits_bonf', 'all_hits_p1e6', 'all_hits_p1e8', 'all_loci_bh', 'lambda_gc']: DIFFERENT
+YRI R6b re-run vs stage 2 scan_summary on ['n_tests', 'all_hits_bh', 'all_hits_bonf', 'all_hits_p1e6', 'all_hits_p1e8', 'all_loci_bh', 'lambda_gc']: DIFFERENT

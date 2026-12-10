@@ -1,0 +1,90 @@
+{
+ "scenario": {
+  "name": "clean",
+  "pops": [
+   89,
+   92,
+   86,
+   91
+  ],
+  "F": [
+   0.005,
+   0.005,
+   0.005,
+   0.02
+  ],
+  "tau": 0.0,
+  "factors": 0,
+  "fstrength": 0.0,
+  "scale": "gauss",
+  "outliers": false,
+  "sample_outliers": 0,
+  "maf": [
+   0.05,
+   0.5
+  ],
+  "admix": 0.0,
+  "admix_tau": 0.0,
+  "m": 1000,
+  "ngene": 6000
+ },
+ "n": 358,
+ "df": 355,
+ "m": 1000,
+ "ngene": 6000,
+ "N": 6000000,
+ "reps": 200,
+ "n_mc": 2000,
+ "Q": 4096,
+ "seed": 3000,
+ "info": {
+  "free": {
+   "null_type": "free",
+   "A": 0,
+   "nu": 355,
+   "dkappa_pairs_median": -3.891840775294142e-05,
+   "locus_kurtosis_median": 4.66273911702435,
+   "gene_kurtosis_median": 2.952956728492266,
+   "gene_kurtosis_p99": 3.7271832113103622,
+   "factor_dprime": 356,
+   "factor_edge": 26.06464085682926,
+   "factor_eig_share_top1": 0.004303670639938866,
+   "factor_eig_share_topK": 0.0,
+   "factor_participation_ratio": 336.3204707467289,
+   "factor_K": 0,
+   "factor_eig_top10": "0.004304;0.004255;0.004235;0.004228;0.004208;0.004188;0.004155;0.004145;0.004114;0.004103",
+   "factor_factor_max_sample_weight": 0.0,
+   "K": 0,
+   "mehler_thresholds": "1e-14;4.13e-13;1.71e-11;7.06e-10;1e-08;1.71e-08;1e-06;2.93e-05;0.00121;0.05;0.3;0.5;0.7"
+  },
+  "perm": {
+   "null_type": "perm",
+   "A": 3,
+   "nu": 352,
+   "locus_axis_r2_median": 0.015348661020003707,
+   "locus_axis_r2_p95": 0.05512389127963956,
+   "gene_axis_r2_median": 0.006646657861286487,
+   "gene_axis_r2_p95": 0.02218785278056858,
+   "mu_clipped_pairs": 0,
+   "dkappa_pairs_median": -3.891840775294142e-05,
+   "locus_kurtosis_median": 4.66273911702435,
+   "gene_kurtosis_median": 2.952956728492266,
+   "gene_kurtosis_p99": 3.7271832113103622,
+   "factor_dprime": 353,
+   "factor_edge": 26.021721004356223,
+   "factor_eig_share_top1": 0.004331836876770795,
+   "factor_eig_share_topK": 0.0,
+   "factor_participation_ratio": 333.6509623860129,
+   "factor_K": 0,
+   "factor_eig_top10": "0.004332;0.004281;0.004271;0.004255;0.00424;0.004198;0.004185;0.004176;0.004141;0.004127",
+   "factor_factor_max_sample_weight": 0.0,
+   "K": 0,
+   "mehler_thresholds": "1e-14;4.13e-13;1.71e-11;7.06e-10;1e-08;1.71e-08;1e-06;2.93e-05;0.00121;0.05;0.3;0.5;0.7"
+  }
+ },
+ "seconds": {
+  "model": 15.733726978302002,
+  "perm": 39.55442500114441,
+  "redraw": 104.9360625743866
+ }
+}

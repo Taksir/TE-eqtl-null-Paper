@@ -1,0 +1,11 @@
+Fig 3A: cells omitted because perm_mean or predicted mean is 0 (log axis)
+none
+Fig 3B: negative components clipped at 0
+EUR R0 central_minus_Np=-0.21592
+EUR R1 central_minus_Np=-0.348536
+EUR R3 central_minus_Np=-0.020189
+ALL R1 central_minus_Np=-0.074852
+ALL R4 heavy_excess=-0.116455
+ALL R5 heavy_excess=-0.276876
+ALL R6a heavy_excess=-0.203062
+ALL R6b heavy_excess=-0.151682

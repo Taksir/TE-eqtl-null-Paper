@@ -1,0 +1,51 @@
+\section{Discussion}
+
+On open LCL data, the genome-wide trans TE-eQTL recipe gives hit counts at the level of its own permutation null in its plain steps. In a pooled sample without an ancestry term, population structure alone gives hundreds of thousands of hits, and permutation within population reproduces them. After hidden-factor adjustment and a rank transform, the TE loci exceed the permutation count. Most of the excess pairs are long-range same-chromosome pairs in inversion or long-range linkage regions, or low-mappability pseudogene targets, and the mappability filters remove these. Two European pairs are not explained by the filters and fall below the BH cut-off only when the test family shrinks. After all corrections, no TE pair passed FDR 0.05 or Bonferroni in the main locus set of any sample. The few pairs that pass in variant runs with smaller test families are of the order of the permutation means.
+
+These results concern a recipe applied to one open data set. Cohort studies that used a genome-wide TE scan worked on blood or central nervous system tissue, in controlled-access cohorts, with other covariates and sample sizes \citep{koks2021,frohlich2023,frohlich2024,hughes2024}. For example, Koks et al.\ used Matrix eQTL with age and sex as covariates and the same 1\,Mb trans rule \citep{koks2021}. Those cohorts were not re-analysed here, and the results say nothing about whether any of their associations is real. They say which checks a scan of this kind needs before its hits can be read as trans effects. The comparison with Wang et al.\ \citep{wang2017} has the same limit: the published-matrix step uses their samples, matrix and covariates, with a different locus set.
+
+Three points from the controls matter beyond this data set. First, a permutation null for a trans scan is not zero hits. Its count distribution is wide, it has hotspots by chance and, with both mappability filters, it still gives a Bonferroni hit in \nPerEURRsixbShareGeoneBonfPct{}\% to \nPerALLRsixbShareGeoneBonfPct{}\% of permutations. The nominal $t$-test is not calibrated for sparse genotypes against heavy-tailed residuals, even after a rank transform, and empirical thresholds from permutations \citep{churchill1994} avoid this problem. Second, the permutation count fell at the expression-PC step. A genotype permutation cannot detect the bias described by \citet{dahl2019}, which needs a locus that affects the factors, so this design does not test that case. Third, the matched-SNP control did not behave as a negative control. SNPs gave more hits than TE loci after adjustment, and TE genotype quality explains the gap at least in part. A frequency-matched SNP set measures how much cis-mediated or cross-mapping signal a locus of that frequency picks up. It does not measure the null.
+
+The predictor gives a scan its expected false-hit count before the scan runs, and the decomposition shows which source to fix. In a single-ancestry sample the plain steps owe their false hits to heavy tails, so a rank transform and empirical thresholds matter most. In a pooled sample without an ancestry term the false hits come from population structure, so the ancestry term matters most. The first version failed in the far tail because a two-moment tail law ignores skewness and the support bound. The revised version predicted the mean at every threshold in the pooled sample, which shares \nSamplesEUR{} individuals with the development sample. In the new Yoruba samples it did no better than the first version, and it failed from the expression-PC step on. The tested scope is therefore a mean count for samples of a few hundred with a moderate number of covariates.
+
+A recount of expression with probes that exclude TE-derived sequence would test the cross-mapping explanation directly. This study did not do it.
+
+\subsection{Limitations}
+
+\begin{itemize}
+\item Tissue and phenotype. The data are LCLs. The cohort studies used blood or central nervous system tissue, and these results may not transfer. No age and no disease status are available for these samples.
+\item TE genotypes. The TE calls are imputed from low-coverage phase 3 sequence, with heterozygote excess and weak tagging. This lowers the power to see any real effect and limits the matched-SNP comparison.
+\item SNP pool. The matched SNPs and the tagging measure come from a random \nPoolFracPct{}\% sample of 1000 Genomes SNPs, so the best $r^2$ is a lower bound.
+\item Cross-mappability. The resource was built on GENCODE v19 with 75-mers and was matched to the GENCODE v12 genes of Geuvadis by gene identifier. Gene models may differ between releases.
+\item Small sample. The Yoruba sample has \nSamplesYRI{} individuals. Its expression-PC count changes from \nKYRIOld{} to \nKYRINew{} when the permutation rule is applied with re-residualised matrices. The main results use \nKYRIOld{}, and the re-run with \nKYRINew{} is in Table~\ref{tab:S_kfix}.
+\item Permutation. Permutation within population assumes that samples are exchangeable within a population. This was not tested. Sequencing laboratory was not associated with population ($\chi^2$ test, $p=\nLabPopP{}$).
+\item Multiple testing. BH controls the false discovery rate under independence or positive dependence \citep{benjamini1995,benjaminiyekutieli2001}. Trans tests share loci and genes and have correlations of both signs, so BH counts are reported as counts, and permutations give their null.
+\item Predictor. The revised version was built after the first version's results were known. It was tuned on the European sample, and its pass count there is a fit. The pooled sample contains the development samples, so only the Yoruba sample tests new individuals. There the revised version failed from the expression-PC step on, for a cause that was not verified. Its spread is not reliable. The full count predictor of the revised version was not checked on synthetic data.
+\end{itemize}
+
+\subsection{A checklist for trans TE-eQTL scans}
+
+Table~\ref{tab:checklist} lists ten checks. Each rests on a result of this study.
+
+\begin{table}[tbp]
+\centering
+\caption{Checklist for a genome-wide trans TE-eQTL scan, with the result that supports each item.}
+\label{tab:checklist}
+\small
+\begin{tabular}{@{}rp{6.6cm}p{7.2cm}@{}}
+\toprule
+ & Check & Result in this study\\
+\midrule
+1 & Permute genotypes within population and report the whole distribution of hit counts. & Plain European steps fall inside the permutation interval (Table~\ref{tab:ladder}, Fig.~\ref{fig:null}B).\\
+2 & In a multi-ancestry sample, adjust for ancestry and report the genomic inflation factor. & Pooled simplest step: \nLadALLRzeroBhObs{} hits, inflation \nLambdaALLRzeroObs{}, reproduced by permutation.\\
+3 & Adjust for hidden expression factors and use a rank-based transform. & Permutation mean falls from \nLadEURRzeroBhPermMean{} to \nLadEURRfiveBhPermMean{} BH hits (European).\\
+4 & Use permutation-based family-wise thresholds, not nominal Bonferroni. & \nPerEURRsixbShareGeoneBonfPct{}\% to \nPerALLRsixbShareGeoneBonfPct{}\% of permutations have a Bonferroni hit with both mappability filters (Table~\ref{tab:S_permerr}).\\
+5 & Compare the largest hit count of one locus with its permutation distribution before calling a hotspot. & Mean largest single-locus count \nMaxlocusEURRzeroPermMean{} under permutation in the simplest European step (Fig.~\ref{fig:null}C).\\
+6 & Split hits into inter-chromosomal and same-chromosome pairs, and flag inversion and long-range LD regions. & \nResEURRfiveSame{} of \nResEURRfiveN{} European hits after the rank transform lie on the locus chromosome, most in 17q21.31, HLA or 8p23.1.\\
+7 & Filter genes by mappability and pairs by cross-mappability. & \nResEURRfiveRsixb{} of \nResEURRfiveN{} European pairs removed. No TE hit remains with both filters in the main locus set of any sample (Table~\ref{tab:residual}).\\
+8 & Report TE genotype quality and repeat the scan on a high-quality subset. & Heterozygosity ratio \nLqEURTEHet{}, HWE failure \nLqEURTEHwe{}\%, median best $r^2$ \nLqEURTERtwo{} (Fig.~\ref{fig:quality}).\\
+9 & Read a frequency-matched SNP control as an upper bound for cis-mediated and cross-mapping signal, not as a null. & Matched SNPs give \nLadEURRfiveBhMatchedMean{} hits against \nLadEURRfiveBhObs{} for TE loci after the rank transform.\\
+10 & Predict the false-hit count and its sources from the data before the scan. & Revised predictor: \nVtwoALLAllPass{} of \nVtwoALLAllN{} pooled tests (\nSamplesEUR{} of \nSamples{} individuals shared with the development sample), \nVtwoYRIAllPass{} of \nVtwoYRIAllN{} Yoruba tests (fails from the expression-PC step on). Heavy tails give \nDecEURRzeroHeavyPct{}\% of the simplest European count at $p<10^{-8}$ (Fig.~\ref{fig:model}).\\
+\bottomrule
+\end{tabular}
+\end{table}

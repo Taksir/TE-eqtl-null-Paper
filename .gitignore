@@ -1,0 +1,43 @@
+# Downloads and intermediate files: the scripts rebuild them
+data/raw/
+data/work/
+*.vcf.gz
+*.vcf.gz.tbi
+*.bed
+*.bim
+*.fam
+*.pgen
+*.pvar
+*.psam
+*.fastq*
+*.sra
+*.part
+*.lock
+data/manifest.tsv.tmp
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+paper/*.log
+paper/*.out
+derivation/*.log
+derivation/*.out
+
+# Run logs of the queue scripts
+results/stage3b/work/logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

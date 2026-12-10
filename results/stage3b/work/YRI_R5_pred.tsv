@@ -1,0 +1,5 @@
+arm	rung	threshold	p_cut	n_tests	pred_mean	pred_mean_se	pred_mean_mc	pred_sd	q025	q50	q975	p_zero	max_locus_mean	max_locus_q50	max_locus_q975	loci_hit_mean	nominal_Np	central	shift_excess	heavy_excess	lambda_gc_pred	bh_meanfield
+YRI	R5	bonferroni	4.91514e-10	101726485	1.3167	0.00616287	1.322	1.1198	0	1	4	0.2515	0.749	1	1	1.3215	0.05	0.05	0	1.2667	1.002	
+YRI	R5	1e-06	1e-06	101726485	291.303	0.450501	290.829	16.8032	260	290	324	0	2.304	2	3	280.24	101.726	101.726	0	189.577	1.002	
+YRI	R5	1e-08	1e-08	101726485	9.64937	0.0296454	9.563	3.16623	4	9	16	0	1.0165	1	1	9.5465	1.01726	1.01726	0	8.63211	1.002	
+YRI	R5	BH0.05		101726485	3.051	0.0731326	3.051	3.27059	0	2	12	0.2305									1.002	2

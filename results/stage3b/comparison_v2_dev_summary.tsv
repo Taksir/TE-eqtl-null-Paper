@@ -1,0 +1,5 @@
+arm	role	cells	n	v1_pass	v2_pass	near_zero_cells
+EUR	development	all cells	32	23	32	6
+EUR	development	excluding [0,0]/[0,1] cells	26	17	26	0
+total	all	all cells	32	23	32	6
+total	all	excluding [0,0]/[0,1] cells	26	17	26	0

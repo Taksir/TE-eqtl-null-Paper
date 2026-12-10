@@ -1,0 +1,45 @@
+\begin{table}[h]\centering\small
+\caption{Cells whose predicted mean lies in the permutation 2.5--97.5\% interval (v1 / v2). Source: \texttt{results/stage3b/comparison\_v2\_summary.tsv}.}
+\begin{tabular}{@{}llrrr@{}}\toprule
+arm & role & cells & v1 & v2\\\midrule
+ALL & held-out & all (32) & 25 & 32\\
+ALL & held-out & excl.\ $[0,0]$/$[0,1]$ (28) & 21 & 28\\
+EUR & development & all (32) & 23 & 32\\
+EUR & development & excl.\ $[0,0]$/$[0,1]$ (26) & 17 & 26\\
+YRI & held-out & all (28) & 14 & 13\\
+YRI & held-out & excl.\ $[0,0]$/$[0,1]$ (23) & 9 & 13\\
+ALL+YRI & held-out & all (60) & 39 & 45\\
+ALL+YRI & held-out & excl.\ $[0,0]$/$[0,1]$ (51) & 30 & 41\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[h]\centering\small
+\caption{Ratio predicted / permutation mean (range over rungs), predicted / permutation sd (median), largest error in $P(0)$. Source: \texttt{results/stage3b/comparison\_v2\_ratios.tsv}, all cells.}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+arm & threshold & v1 ratio & v2 ratio & v2 sd ratio & $|\Delta P(0)|$ v1 & $|\Delta P(0)|$ v2\\\midrule
+ALL & 1e-06 & 0.71--0.99 & 0.97--1.01 & 1.01 & 0.000 & 0.000\\
+ALL & 1e-08 & 0.66--2.44 & 0.92--1.08 & 1.01 & 0.158 & 0.056\\
+ALL & BH0.05 & 0.34--2.52 & 0.64--1.86 & 0.88 & 0.085 & 0.042\\
+ALL & bonferroni & 0.39--5.23 & 0.63--1.00 & 0.99 & 0.088 & 0.026\\
+EUR & 1e-06 & 0.84--1.05 & 0.98--1.00 & 0.86 & 0.000 & 0.000\\
+EUR & 1e-08 & 0.96--2.83 & 0.94--1.13 & 0.81 & 0.023 & 0.056\\
+EUR & BH0.05 & 0.82--4.08 & 0.68--1.06 & 0.74 & 0.357 & 0.045\\
+EUR & bonferroni & 1.04--7.59 & 0.85--1.17 & 0.86 & 0.388 & 0.048\\
+YRI & 1e-06 & 0.87--1.26 & 0.99--2.52 & 1.20 & 0.000 & 0.000\\
+YRI & 1e-08 & 1.23--4.57 & 1.02--6.81 & 1.47 & 0.093 & 0.397\\
+YRI & BH0.05 & 1.49--7.88 & 0.98--20.34 & 2.99 & 0.180 & 0.639\\
+YRI & bonferroni & 2.23--14.37 & 1.04--12.28 & 1.77 & 0.230 & 0.619\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[h]\centering\small
+\caption{Decomposition of the predicted false-hit count. Source: \texttt{results/stage3b/decomposition.tsv}.}
+\begin{tabular}{@{}lllrrrrrrr@{}}\toprule
+arm & rung & level & $Np$ & within-stratum var. & shift & heavy tail & mean & sd & $P(0)$\\\midrule
+EUR & R0 & 1e-06 & 82.9 & -26.3 & 106 & 437 & 599.5 & 60.2 & 0.000\\
+EUR & R0 & 1e-08 & 0.829 & -0.216 & 2.87 & 58.4 & 61.84 & 17.7 & 0.000\\
+EUR & R2 & 1e-06 & 82.9 & 15.4 & 0 & 376 & 474.7 & 52.8 & 0.000\\
+EUR & R2 & 1e-08 & 0.829 & 0.461 & 0 & 47.8 & 49.12 & 14.5 & 0.000\\
+EUR & R5 & 1e-06 & 82.9 & 1.54 & 1.49 & 5.92 & 91.8 & 9.74 & 0.000\\
+EUR & R5 & 1e-08 & 0.829 & 0.0382 & 0.022 & 0.225 & 1.113 & 1.04 & 0.326\\
+ALL & R0 & 1e-06 & 84.8 & -31.3 & 1.33e+05 & 886 & 1.337e+05 & 2.78e+03 & 0.000\\
+ALL & R0 & 1e-08 & 0.848 & 1.5 & 4.67e+04 & 269 & 4.696e+04 & 1.34e+03 & 0.000\\
+\bottomrule\end{tabular}\end{table}
