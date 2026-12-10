@@ -73,7 +73,7 @@ Every number in the paper comes from a file in `results/`. Each stage note in `r
    | 4 | `40`-`46` | Exonic TE content, enrichment, residual hits and the family filter (`45_run_r6c_all.sh`) | `results/stage4a/STAGE4A_NOTE.md` |
    | 5 | `50`-`58` | Variant runs, locus quality, high-quality subset and the K fix (`51_queue.sh`) | `results/stage2b/STAGE2B_NOTE.md` |
    | 6 | `60`-`69b` | Revised null model: saddlepoint check, mean and distribution, development and held-out runs (`66_run_queue.sh`), freeze and comparison (`69_freeze_and_compare.sh`) | `results/stage3b/STAGE3B_NOTE.md`, `results/stage3b/FROZEN.md` |
-   | 7 | `70`, `71` | Paper figures, numbers and tables | `paper/figures/README.md` |
+   | 7 | `70`, `71`, `73` | Paper figures, numbers, tables and word count | `paper/figures/README.md` |
 
 3. Build the paper:
 
@@ -81,7 +81,7 @@ Every number in the paper comes from a file in `results/`. Each stage note in `r
    bash paper/build.sh
    ```
 
-   This step runs `scripts/71_paper_numbers.py` and then builds `paper/main.pdf`. It takes about 1 minute.
+   This step runs `scripts/71_paper_numbers.py`, builds `paper/main.pdf` and runs the word count (`scripts/73_wordcount.py`). It takes about 1 minute.
 
 You can skip steps 1 and 2 to rebuild only the figures, numbers and PDF from the committed result tables. Run `python3 -I scripts/70_paper_figures.py` and then step 3.
 

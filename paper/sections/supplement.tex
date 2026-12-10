@@ -1,25 +1,42 @@
-\section*{Supplementary information}
-\addcontentsline{toc}{section}{Supplementary information}
+\section*{Supporting information}
+\addcontentsline{toc}{section}{Supporting information}
+\sloppy
 
 \subsection*{S1. Supplementary methods}
 
-\paragraph{Inputs per scan.} Table~\ref{tab:S_manifest} gives the sample size, number of covariates, degrees of freedom, loci, genes and trans tests of every scan. The expression-PC count $K$ enters the covariate count from the expression-PC step on.
+\paragraph{Samples and expression.} The European sample has \nSamplesCEU{} CEU, \nSamplesFIN{} FIN, \nSamplesGBR{} GBR and \nSamplesTSI{} TSI individuals. The published PEER-normalised gene matrix covers 462 individuals \citep{stegle2012}. Genes are the published-matrix genes on chromosomes 1 to 22 and X with non-zero variance in the sample. It is on an RPKM-like linear scale and has negative values. The raw RPKM matrix holds all sequencing runs. For each individual the scans use the run listed in the sample table of the release. For the individuals with more than one run, this run was always the one most correlated with the published matrix. Sex came from the release and agreed with the 1000 Genomes panel for all samples.
 
-\paragraph{Expression-PC count in the Yoruba sample.} The parallel-analysis rule first ran without residualising each permuted matrix on the covariates again. With that step added, $K$ is unchanged in the European (\nManEURRfourK{}) and pooled (\nManALLRfourK{}) samples and falls from \nKYRIOld{} to \nKYRINew{} in the Yoruba sample. All main Yoruba results use $K=\nKYRIOld{}$, and the null-model comparison uses the same scans and permutations, which agree with each other. Table~\ref{tab:S_kfix} gives the Yoruba re-run with $K=\nKYRINew{}$. The TE count after expression-PC adjustment rises from \nKfixRfourBhOld{} to \nKfixRfourBhNew{} BH hits, and the permutation mean rises with it. With both mappability filters the count stays 0.
+\paragraph{Genotypes.} TE dosage comes from the phased genotypes, and no call was missing. SNPs have a minor allele count of at least 5 in the \nSamples{} samples. Ancestry PCs of each sample came from \nPrunedSnps{} LD-pruned common SNPs after removal of five long-range LD regions.
+
+\paragraph{Association test.} Genotype and expression are residualised on the covariates, scaled to unit norm and multiplied, which gives the correlation $r$ of every pair. Candidate pairs are recomputed in double precision. The trans distance is measured from the locus to the gene interval. An independent recomputation of several scans from the scan inputs gave identical counts. A script in the repository reads every number in the paper from the result files.
+
+\paragraph{Correction steps.} Ancestry PCs are the first ten of the sample. For parallel analysis, each gene of the standardised log matrix, after removal of sex and ancestry PCs, was permuted 200 times. PC $k$ was kept while its eigenvalue exceeded the permuted eigenvalues at the 5\% level. The rank-based inverse normal transform is $\Phi^{-1}((\mathrm{rank}-0.5)/n)$ per gene, with expression PCs recomputed on the transformed matrix. Gene mappability and cross-mappability come from the hg19 resource of \citet{saha2018} (75-mers from exons, 36-mers from UTRs, two mismatches). They were matched to GENCODE v12 genes \citep{harrow2012} by unversioned identifier. The mappability step drops genes with mappability below 0.8 or without a value. The cross-mappability step also drops a pair when its gene has non-zero cross-mappability, in either direction, with any gene whose body lies within 1\,Mb of the locus. The family filter drops, in addition, pairs whose gene has exonic sequence of the locus's own family in the hg19 RepeatMasker table.
+
+\paragraph{Permutations.} Expression and covariates stay in place. The same permutation serves all steps of one replicate.
 
 \paragraph{Matched SNPs.} Each set draws a random 10\% of the pool, which is about 1.5\% of all phase 3 SNPs. It takes the loci in a random order. Each locus gets the unused SNP within 0.01 in minor allele frequency with the smallest summed per-population allele-frequency difference. The allele orientation of the SNP may flip. Table~\ref{tab:S_match} gives the matching quality. Table~\ref{tab:S_quality} compares genotype quality between TE loci and matched SNPs.
 
-\paragraph{First version in the pooled sample.} At all four thresholds in the simplest and log steps, the predicted mean of the first version was \nVoneALLRzerooneRatioMin{} to \nVoneALLRzerooneRatioMax{} times the permutation mean. For BH in the simplest step it predicted \nVoneALLRzeroBHzeroZerofivePred{} hits against a permutation mean of \nVoneALLRzeroBHzeroZerofivePerm{}. It predicted the genomic inflation factor as \nVoneLambdaALLRzeroPred{} against \nLambdaALLRzeroPermMeanThree{} in the pooled sample and \nVoneLambdaEURRzeroPred{} against \nLambdaEURRzeroPermMeanThree{} in the European sample.
+The largest difference in minor allele frequency was \nMatchEURDmafmax{} in the European sample, and no locus was left unmatched.
 
-\paragraph{Spread of the revised version.} In the pooled sample the median ratio of predicted to permutation standard deviation was \nRatALLOneeZerosixVtwoSdRatioMedian{} at $p<10^{-6}$ and \nRatALLBHzeroZerofiveVtwoSdRatioMedian{} for BH. At the ancestry-PC step of that sample the predicted standard deviation reached \nVtwoALLSdMax{} times the permutation value. In the European sample it was underpredicted from the simplest step to the ancestry-PC step (ratio \nVtwoEURRzeroThreeSdMin{} to \nVtwoEURRzeroThreeSdMax{}).
+\paragraph{Variant runs.} Sensitivity runs used two, five and twenty ancestry PCs, $K$ from 5 to 50, insertions only, and loci in HWE ($p\ge10^{-3}$ in every population, exact test \citep{wigginton2005}). The insertion-only and HWE-filtered runs have their own permutation controls. Each variant run has its own BH family, so its counts are not a subset of the main counts. Table~\ref{tab:S_sensK} gives the runs with other numbers of PCs and Table~\ref{tab:S_senscontrols} the insertion-only and HWE-filtered runs. A region run excluded loci and genes in the extended HLA region (chr6:25--34\,Mb), 8p23.1 (chr8:7--13\,Mb) and 17q21.31 (chr17:43--45.5\,Mb), hg19, with approximate boundaries. The high-quality TE subset keeps loci in HWE in every population with a pool SNP of $r^2\ge0.8$ within 50\,kb, and its matched SNPs meet the same two conditions. Empirical family-wise thresholds are the $\lfloor0.05B\rfloor$-th smallest of the minimum p-values over $B$ permutations. Shares of permutations with at least one hit have Clopper--Pearson intervals.
 
-\paragraph{Monte Carlo sizes and code state of the revised version.} The European predictions for the simplest, log and published-matrix steps were computed before the term for the dependence of $S$ and $D$ was added, where the covariate share is near zero. Monte Carlo sizes were $M=\nMEURMain{}$ genes per locus in the European sample up to the mappability step, $M=\nMEURRsixb{}$ at its cross-mappability step, and $M=\nMALL{}$ in the pooled and Yoruba samples.
+\paragraph{Exonic TE sequence.} Exonic TE content per gene came from the overlap of merged GENCODE v12 exons with the RepeatMasker table. Enrichment of target genes for exonic sequence of the locus family used a one-sided Fisher exact test against all tested genes.
+
+\paragraph{Inputs per scan.} The simplest European scan has \nManEURRzeroTransTests{} trans tests. All scans use the same \nManEURRzeroGenes{} genes, except the two mappability steps, which keep \nManEURRsixbGenes{}. Table~\ref{tab:S_manifest} gives the sample size, number of covariates, degrees of freedom, loci, genes and trans tests of every scan. The expression-PC count $K$ enters the covariate count from the expression-PC step on.
+
+\paragraph{Expression-PC count in the Yoruba sample.} The parallel-analysis rule first ran without residualising each permuted matrix on the covariates again. With that step added, $K$ is unchanged in the European (\nManEURRfourK{}) and pooled (\nManALLRfourK{}) samples and falls from \nKYRIOld{} to \nKYRINew{} in the Yoruba sample. All main Yoruba results use $K=\nKYRIOld{}$, and the null-model comparison uses the same scans and permutations, which agree with each other. Table~\ref{tab:S_kfix} gives the Yoruba re-run with $K=\nKYRINew{}$. The TE count after expression-PC adjustment rises from \nKfixRfourBhOld{} to \nKfixRfourBhNew{} BH hits, and the permutation mean rises with it. With both mappability filters the count stays 0.
+
+\paragraph{Null model.} The law of $S$ depends on the locus only through the dosage counts in each population. Its exact cumulants follow from the permutation moments of a linear statistic \citep{pitman1937}. The revised version computes the tail of $S$ in each population with a double saddlepoint approximation \citep{daniels1954,robinson1982,davison1988} in Lugannani--Rice form, one tail at a time. A threshold beyond the rearrangement bound of $S$ has probability zero. The label of the gene's most extreme sample is summed over exactly. A first-order term carries the dependence of $D$ on $S$ under covariates. A two-moment proxy for every pair serves as a control variate, and importance sampling of $M$ genes per locus gives the saddlepoint correction \citep{hesterberg1995}. The spread of the count comes from a Monte Carlo of 2000 draws of a fitted law. The law has three sources of extra variance: shared expression factors, linkage between loci, and hits that share an outlier sample. For BH the predicted mean is the Monte Carlo mean. The acceptance test was set at the same time as the first version's predictions were committed.
+
+\paragraph{Development of the revised version.} Four changes came from the European sample. The first fixed the tail used for thresholds on the near side of the mean. The second extended the grid of saddlepoint tilts and computed both tails along the path. The third guarded against saddlepoint failures at large tilts. The fourth added the dependence term between $S$ and $D$. The synthetic check compared single pairs with the exact permutation law. It used an earlier version of the code, before the extended tilt grid. The count predictor of the revised version was not checked on synthetic data. Before the code was committed, the predictions for the pooled ancestry-PC step showed an unstable spread. This was not fixed. The code and the predictions for the pooled and Yoruba samples were then committed, and the comparison ran after that commit with the same acceptance test.
+
+\paragraph{Monte Carlo sizes of the revised version.} The European predictions for the simplest, log and published-matrix steps were computed before the term for the dependence of $S$ and $D$ was added, where the covariate share is near zero. Monte Carlo sizes were $M=\nMEURMain{}$ genes per locus in the European sample up to the mappability step, $M=\nMEURRsixb{}$ at its cross-mappability step, and $M=\nMALL{}$ in the pooled and Yoruba samples.
 
 \paragraph{Records of the prediction commits.} Table~\ref{tab:S_commits} lists the repository commits that hold the predictions of each version of the null model before each comparison.
 
 \begin{table}[H]
 \centering
-\caption{Repository commits that hold the predictions before each comparison (repository in Data and code availability). The permutation results were in the repository before the first commit, so the commit order shows only that the predictions preceded the comparison.}
+\caption{Repository commits that hold the predictions before each comparison (development repository of this study). The public repository in the Data availability statement holds the files of these commits unchanged; its README names them. The permutation results were in the repository before the first commit, so the commit order shows only that the predictions preceded the comparison.}
 \label{tab:S_commits}
 \small
 \begin{tabular}{@{}lll@{}}
@@ -48,7 +65,58 @@ Other & bcftools 1.19, tabix (htslib) 1.19, statsmodels 0.15.0, Pgenlib 0.95.2\\
 \end{tabular}
 \end{table}
 
-\subsection*{S2. Supplementary tables}
+\paragraph{Derivation of the null model.} The full derivations are in the repository, in the folder \texttt{derivation}:
+\begin{itemize}
+\item \texttt{null\_model.pdf}: first version.
+\item \texttt{null\_model\_errata.pdf}: corrections to the first version.
+\item \texttt{null\_model\_v2.pdf}: revised version.
+\end{itemize}
+This section gives the key steps.
+
+\subparagraph{Exact representation.} Let $C$ be the covariate matrix with intercept, $P=I-C(C^\top C)^{-1}C^\top$ and $Q$ an orthonormal basis of the span of $C$. The scan uses $x=Pg$, $y=Pe/\|Pe\|$ and $r=\langle x,y\rangle/\|x\|$. Under a permutation $\Pi$ within populations, $\langle P\Pi g,y\rangle=\langle\Pi g,y\rangle$ because $y$ lies in the range of $P$. So
+\[
+r=S/D,\qquad S=\sum_iy_ig_{\pi(i)},\qquad D^2=\|g\|^2-\|Q^\top\Pi g\|^2 .
+\]
+The numerator is exact for every step, including the steps with PCs.
+
+\subparagraph{Cumulants.} Populations are permuted independently, so cumulants add. Within a population, $\sum_iy_ig_{\pi(i)}=n_s\bar y_s\bar g_s+\sum_ib_ia_{\pi(i)}$ with $a,b$ centred in the population. Grouping index tuples by their pattern of equal indices gives $\mathbb{E}T^2=A_2B_2/(n-1)$ and $\mathbb{E}T^3=nA_3B_3/((n-1)(n-2))$ for $T=\sum_ib_ia_{\pi(i)}$, and the fourth moment of the first derivation. The skewness of a pair is about the product of the two sample skewnesses over $\sqrt n$.
+
+\subparagraph{Failure of the two-moment tail.} For a sparse dosage vector and a gene whose variance comes from a few samples, the permutation law of $r$ is decided by which labels those samples receive. It is one-sided, bounded by the rearrangement of the dosages against the sorted gene values, and lumpy. A symmetric curve fitted to the second and fourth moments puts half of its mass on the side with almost no hits, and its polynomial tail extends past the bound. In the far tail this overpredicts, and more so at small $n$. Between these regimes, the dropped third moment makes the fit too low at moderate thresholds.
+
+\subparagraph{Saddlepoint.} With labels $L_i$ drawn independently with the population's dosage frequencies $p_{sk}$, the joint cumulant generating function of $S$ and the label counts is
+\[
+K(t,\lambda)=\sum_s\sum_{i\in s}\log\sum_kp_{sk}e^{\lambda_{sk}+tv_ky_i}.
+\]
+Conditioning on the counts gives the permutation law. The Lugannani--Rice form of the double saddlepoint approximation gives $P(S\ge s(t))$ along a path of tilts, separately for each tail \citep{lugannani1980,skovgaard1987}. The label of the gene's most extreme sample is summed over exactly, which keeps the mixture that this sample creates.
+
+\subparagraph{Denominator and covariates.} $X=Q^\top\Pi g$ has an exact permutation mean and covariance, so $\mathbb{E}D^2$ is exact. Its variance uses a Gaussian approximation. A rotation argument gives $\mathbb{E}[D^2\mid S]\approx\mathbb{E}D^2+\gamma((S-\mathbb{E}S)^2-\operatorname{Var}S)/B_2$ with $\gamma=\operatorname{tr}\Sigma/A$ the covariate share, which reproduces the Beta law of $r$ to first order for a Gaussian sphere. This first-order term is the part most likely to fail when covariates take a large share of the samples, as in the Yoruba sample.
+
+\subparagraph{Spread.} Counts vary more than a Poisson count because genes share expression factors and loci share linkage. Expression factors above the Marchenko--Pastur edge \citep{marcenko1967} give each locus a multiplier for its hit rate, from its alignment with the factors. The variance of the count between loci comes from an expansion of the hit indicator in Hermite polynomials of the correlation between tests. The quadratic term has a closed-form second moment under a uniform random rotation. On real data it matched the permutation variance of that term at the plain steps. A random effect shared by the loci of one linkage cluster carries the variance between clusters. For pairs with a structure shift the first-order term does not vanish, and it carries most of the spread when structure dominates. A further term carries hits that share an outlier sample. A Monte Carlo of 2000 draws of this law gives the standard deviation, quantiles, the probability of zero hits, the BH count and the largest single-locus count.
+
+\subsection*{S2. Supplementary results}
+
+\paragraph{Pooled plain steps and matched SNPs.} In the simplest pooled step the TE count was above the matched-SNP mean (\nLadALLRzeroBhMatchedMean{}), the reverse of the adjusted steps. TE genotypes vary less within each population than SNPs of the same frequency (median variance over $2pq$ \nLqALLTEVartwopq{} against \nLqALLSNPVartwopq{}), so population explains more of their variance. This is likely a genotype-quality effect.
+
+\paragraph{Published scans.} The published-matrix step uses the same \nSamples{} individuals, genotype release, expression matrix and covariates as \citet{wang2017}, who fitted them in Matrix eQTL. Their locus set differs. They kept the 2{,}617 loci with a TE-insertion frequency above 5\%. This study uses insertions and deletions, with minor allele frequency computed in each sample, which gives \nManALLRzeroLoci{} pooled loci (\nScInsOnlyALLLoci{} insertions). The insertion-only run gave \nScInsOnlyALLRtwoBhObserved{} hits at this step, against a permutation mean of \nScInsOnlyALLRtwoBhPermMean{}. Of the cohort studies, \citet{koks2021} used Matrix eQTL with age and sex as covariates and the same 1\,Mb trans rule.
+
+\paragraph{Largest single-locus count of matched SNPs.} At the European rank-transform step, the largest hit count of one SNP averaged \nMaxlocusEURRfiveMatchedMean{} per matched set, against \nMaxlocusEURRfiveObs{} for the TE loci.
+
+\paragraph{Empirical thresholds.} At its own empirical threshold, the simplest European step keeps \nPerEURRzeroObsemp{} hit and the published-matrix step keeps \nPerEURRtwoObsemp{}. After the rank transform the empirical threshold is \nPerEURRfiveEmpthr{}, and \nPerEURRfiveObsemp{} TE pairs pass it (Table~\ref{tab:S_permerr}).
+
+\paragraph{Pairs after adjustment.} At the rank-transform step, permutations gave \nSplitEURRfiveSamePermMean{} same-chromosome hits on average in the European sample, against \nSplitEURRfiveSameObserved{} for the TE loci (Fig.~\ref{fig:S_split}). In the pooled sample, \nResALLRfiveNeither{} of the \nResALLRfiveN{} pairs at the rank-transform step are removed by neither filter. With both filters the insertion-only and the HWE-filtered pooled runs each kept \nScInsOnlyALLRsixbBhObserved{} BH hits and \nScInsOnlyALLRsixbBonfObserved{} Bonferroni hit. The Bonferroni hit is the \textit{BLK} pair ($\log_{10}p=\nBlkALLLogp{}$ in the pooled sample). The other pair is an Alu insertion on chromosome 11 with a chromosome 6 pseudogene (RP5-933K21.2) whose mappability is \nResRpfiveMap{}. The pooled high-quality subset kept \nHqALLRsixbObserved{} BH hit with both filters. These counts are of the same order as the permutation means.
+
+\paragraph{TE sequence in the exons of target genes.} If TE-derived reads in target genes drove the hits, the targets of a locus of family F would carry exonic F sequence more often than other genes. In the European sample no family at any step had a one-sided Fisher p-value below 0.05 (smallest \nEnrEURMinp{}). In the simplest step, \nEnrEURRzeroAluNF{} of \nEnrEURRzeroAluNgenes{} Alu target genes carried exonic Alu sequence (\nEnrEURRzeroAluShare{}\%), against \nEnrEURRzeroAluUniverse{}\% of all genes. The hit counts at the adjusted steps are small, so the test has little power there. The family filter gave 0 BH hits in the European and Yoruba samples. In the pooled sample it gave \nRsixcALLRsixcBh{}, because its test family is smaller than with both filters.
+
+\paragraph{High-quality subset.} The high-quality TE subset (loci in HWE with a tagging SNP) has \nLqEURNhq{} European loci, and its SNPs are matched for quality as well as frequency. After the rank transform its TE count was \nHqEURRfiveObserved{} and the matched mean \nHqEURRfiveMatchedMean{} (interval \nHqEURRfiveMatchedQzerotwofive{} to \nHqEURRfiveMatchedQninesevenfive{}).
+
+\paragraph{Genotype quality.} Of the European TE loci, \nLqEURTEHetonetwo{}\% had a ratio of observed to expected heterozygosity above 1.2, against \nLqEURSNPHetonetwo{}\% of matched SNPs (Table~\ref{tab:S_quality}).
+
+\paragraph{First version.} In the far tail the first version failed on raw-scale and published-matrix expression. At the Bonferroni threshold of the European published-matrix step it predicted \nVoneEURRtwoBonferroniPred{} against a permutation mean of \nVoneEURRtwoBonferroniPerm{}, and in the Yoruba log step \nVoneYRIRoneBonferroniPred{} against \nVoneYRIRoneBonferroniPerm{}. In the pooled sample, at all four thresholds in the simplest and log steps, the predicted mean of the first version was \nVoneALLRzerooneRatioMin{} to \nVoneALLRzerooneRatioMax{} times the permutation mean. For BH in the simplest step it predicted \nVoneALLRzeroBHzeroZerofivePred{} hits against a permutation mean of \nVoneALLRzeroBHzeroZerofivePerm{}. It predicted the genomic inflation factor as \nVoneLambdaALLRzeroPred{} against \nLambdaALLRzeroPermMeanThree{} in the pooled sample and \nVoneLambdaEURRzeroPred{} against \nLambdaEURRzeroPermMeanThree{} in the European sample.
+
+\paragraph{Spread of the revised version.} In the pooled sample the median ratio of predicted to permutation standard deviation was \nRatALLOneeZerosixVtwoSdRatioMedian{} at $p<10^{-6}$ and \nRatALLBHzeroZerofiveVtwoSdRatioMedian{} for BH. At the ancestry-PC step of that sample the predicted standard deviation reached \nVtwoALLSdMax{} times the permutation value. In the European sample it was underpredicted from the simplest step to the ancestry-PC step (ratio \nVtwoEURRzeroThreeSdMin{} to \nVtwoEURRzeroThreeSdMax{}).
+
+
+\subsection*{S3. Supplementary tables and figures}
 
 In the supplementary tables, EUR, ALL and YRI denote the European, pooled and Yoruba samples, and R0 to R6b the steps of Table~\ref{tab:rungs}.
 
@@ -93,7 +161,7 @@ In the supplementary tables, EUR, ALL and YRI denote the European, pooled and Yo
 \caption{Quality of the frequency matching. Distance is the summed absolute difference in allele frequency over the populations of the sample. The last column is the mean share of loci that get the same SNP as in set 0.}
 \label{tab:S_match}
 \small
-\input{tables/tabS_match.tex}
+\resizebox{\linewidth}{!}{\input{tables/tabS_match.tex}}
 \end{table}
 
 \begin{table}[H]
@@ -122,33 +190,3 @@ In the supplementary tables, EUR, ALL and YRI denote the European, pooled and Yo
 \label{fig:S_split}
 \end{figure}
 
-\subsection*{S3. Derivation of the null model}
-\label{sec:S_derivation}
-
-The full derivations are in the repository, in the folder \texttt{derivation}:
-\begin{itemize}
-\item \texttt{null\_model.pdf}: first version.
-\item \texttt{null\_model\_errata.pdf}: corrections to the first version.
-\item \texttt{null\_model\_v2.pdf}: revised version.
-\end{itemize}
-This section gives the key steps.
-
-\paragraph{Exact representation.} Let $C$ be the covariate matrix with intercept, $P=I-C(C^\top C)^{-1}C^\top$ and $Q$ an orthonormal basis of the span of $C$. The scan uses $x=Pg$, $y=Pe/\|Pe\|$ and $r=\langle x,y\rangle/\|x\|$. Under a permutation $\Pi$ within populations, $\langle P\Pi g,y\rangle=\langle\Pi g,y\rangle$ because $y$ lies in the range of $P$. So
-\[
-r=S/D,\qquad S=\sum_iy_ig_{\pi(i)},\qquad D^2=\|g\|^2-\|Q^\top\Pi g\|^2 .
-\]
-The numerator is exact for every step, including the steps with PCs.
-
-\paragraph{Cumulants.} Populations are permuted independently, so cumulants add. Within a population, $\sum_iy_ig_{\pi(i)}=n_s\bar y_s\bar g_s+\sum_ib_ia_{\pi(i)}$ with $a,b$ centred in the population. Grouping index tuples by their pattern of equal indices gives $\mathbb{E}T^2=A_2B_2/(n-1)$ and $\mathbb{E}T^3=nA_3B_3/((n-1)(n-2))$ for $T=\sum_ib_ia_{\pi(i)}$, and the fourth moment of the first derivation. The skewness of a pair is about the product of the two sample skewnesses over $\sqrt n$.
-
-\paragraph{Why a two-moment tail fails.} For a sparse dosage vector and a gene whose variance comes from a few samples, the permutation law of $r$ is decided by which labels those samples receive. It is one-sided, bounded by the rearrangement of the dosages against the sorted gene values, and lumpy. A symmetric curve fitted to the second and fourth moments puts half of its mass on the side with almost no hits, and its polynomial tail extends past the bound. In the far tail this overpredicts, and more so at small $n$. Between these regimes, the dropped third moment makes the fit too low at moderate thresholds.
-
-\paragraph{Saddlepoint.} With labels $L_i$ drawn independently with the population's dosage frequencies $p_{sk}$, the joint cumulant generating function of $S$ and the label counts is
-\[
-K(t,\lambda)=\sum_s\sum_{i\in s}\log\sum_kp_{sk}e^{\lambda_{sk}+tv_ky_i}.
-\]
-Conditioning on the counts gives the permutation law. The Lugannani--Rice form of the double saddlepoint approximation gives $P(S\ge s(t))$ along a path of tilts, separately for each tail \citep{lugannani1980,skovgaard1987}. The label of the gene's most extreme sample is summed over exactly, which keeps the mixture that this sample creates.
-
-\paragraph{Denominator and covariates.} $X=Q^\top\Pi g$ has an exact permutation mean and covariance, so $\mathbb{E}D^2$ is exact. Its variance uses a Gaussian approximation. A rotation argument gives $\mathbb{E}[D^2\mid S]\approx\mathbb{E}D^2+\gamma((S-\mathbb{E}S)^2-\operatorname{Var}S)/B_2$ with $\gamma=\operatorname{tr}\Sigma/A$ the covariate share, which reproduces the Beta law of $r$ to first order for a Gaussian sphere. This first-order term is the part most likely to fail when covariates take a large share of the samples, as in the Yoruba sample.
-
-\paragraph{Spread.} Counts vary more than a Poisson count because genes share expression factors and loci share linkage. Expression factors above the Marchenko--Pastur edge \citep{marcenko1967} give each locus a multiplier for its hit rate, from its alignment with the factors. The variance of the count between loci comes from an expansion of the hit indicator in Hermite polynomials of the correlation between tests. The quadratic term has a closed-form second moment under a uniform random rotation. On real data it matched the permutation variance of that term at the plain steps. A random effect shared by the loci of one linkage cluster carries the variance between clusters. For pairs with a structure shift the first-order term does not vanish, and it carries most of the spread when structure dominates. A further term carries hits that share an outlier sample. A Monte Carlo of 2000 draws of this law gives the standard deviation, quantiles, the probability of zero hits, the BH count and the largest single-locus count.

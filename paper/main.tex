@@ -9,40 +9,62 @@
 \usepackage{longtable}
 \usepackage{array}
 \usepackage{xcolor}
-\usepackage[numbers,sort&compress]{natbib}
+\usepackage[natbibapa]{apacite}
 \usepackage{float}
 \usepackage[section]{placeins}
+\usepackage{setspace}
 \usepackage[hidelinks]{hyperref}
 \usepackage{lineno}
 
 \newcommand{\authortodo}[1]{\textbf{\textcolor{red}{[AUTHOR TO DO: #1]}}}
 \input{numbers.tex}
+\input{wordcount.tex}
 
 % Figures are included only when the file exists, so the paper compiles without them.
 \newcommand{\figfile}[2]{\IfFileExists{figures/#1}{\includegraphics[width=#2]{figures/#1}}{\fbox{\parbox{0.8\linewidth}{\centering Figure file figures/#1 not found.}}}}
 
-\title{A null model for trans TE-eQTL scans: expected false associations from population structure, expression factors and heavy tails}
-\author{Md Taksir Hasan Majumder\\
-\small Department of Computer Science, University of North Carolina at Chapel Hill, Chapel Hill, NC, USA\\
-\small ORCID: 0009-0009-0936-5835}
-\date{}
+% APA 7: "et al." from the first citation for works with three or more authors.
+\input{shortcites.tex}
+\renewcommand{\doiprefix}{}
+\AtBeginDocument{\renewcommand{\doi}[1]{\url{https://doi.org/#1}}}
 
 \begin{document}
-\maketitle
+\doublespacing
 \linenumbers
 
+% ---------------------------------------------------------------- title page
+\begin{titlepage}
+\raggedright
+\textbf{Original Article}\par\bigskip
+{\Large\bfseries A null model for the number of false associations in trans TE-eQTL scans\par}
+\bigskip
+Md Taksir Hasan Majumder\par
+Department of Genetics, University of North Carolina at Chapel Hill, Chapel Hill, NC, USA\par
+ORCID: 0009-0009-0936-5835\par
+\bigskip
+\textbf{Correspondence:} Md Taksir Hasan Majumder, Department of Genetics, University of North Carolina at Chapel Hill, Chapel Hill, NC, USA. Email: taksir@cs.unc.edu\par
+\bigskip
+\textbf{Running title:} Null model for trans TE-eQTL scans\par
+\bigskip
+\textbf{Word count of the main text:} \wcMain{} (Introduction, Materials and methods, Results and Discussion, with headings and in-text citations, without the reference list, tables and figure legends)\par
+\textbf{Word count of the Summary:} \wcSummary{}\par
+\textbf{Figures:} 4. \textbf{Tables:} 5. Supporting information: Supplementary Methods, Supplementary Results, Tables S1 to S12 and Figures S1 and S2.\par
+\end{titlepage}
+
 \input{sections/abstract.tex}
+\clearpage
 \input{sections/introduction.tex}
+\input{sections/methods.tex}
 \input{sections/results.tex}
 \input{sections/discussion.tex}
-\input{sections/methods.tex}
 \input{sections/declarations.tex}
 
 \FloatBarrier
-\bibliographystyle{unsrtnat}
+\bibliographystyle{apacite7}
 \bibliography{references}
 
 \clearpage
+\singlespacing
 \appendix
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}

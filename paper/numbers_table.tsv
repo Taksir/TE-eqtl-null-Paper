@@ -2672,6 +2672,8 @@ macro	value	source	selector
 \nResEURRfiveN	16	results/stage4a/residual_hits.tsv	arm=EUR,rung=R5 rows
 \nResEURRfiveNeither	2	results/stage4a/residual_hits.tsv	EUR,R5,removed by neither filter
 \nResEURRfiveOtherarm	13	results/stage4a/residual_hits.tsv	EUR,R5,n_arms_same_pair_at_rung>1
+\nResEURRfivePseudoHighmap	3	results/stage4a/residual_hits.tsv	EUR,R5,inter pseudogene kept by mappability, removed_by_crossmap
+\nResEURRfivePseudoLowmap	4	results/stage4a/residual_hits.tsv	EUR,R5,inter pseudogene removed_by_mappability (mappability<0.8)
 \nResEURRfivePseudoMapmax	0.97	results/stage4a/residual_hits.tsv	EUR,R5,inter pseudogene max gene_mappability
 \nResEURRfivePseudoMapmin	0.55	results/stage4a/residual_hits.tsv	EUR,R5,inter pseudogene min gene_mappability
 \nResEURRfiveRsixb	14	results/stage4a/residual_hits.tsv	EUR,R5,removed_R6b

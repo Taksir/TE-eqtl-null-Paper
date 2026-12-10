@@ -297,6 +297,9 @@ put("res EUR R5 inter pseudo", sum(r["gene_type"] == "pseudogene" for r in inter
 mp = [float(r["gene_mappability"]) for r in inter5 if r["gene_type"] == "pseudogene"]
 put("res EUR R5 pseudo mapmin", min(mp), "stage4a/residual_hits.tsv", "EUR,R5,inter pseudogene min gene_mappability", "ratio2")
 put("res EUR R5 pseudo mapmax", max(mp), "stage4a/residual_hits.tsv", "EUR,R5,inter pseudogene max gene_mappability", "ratio2")
+ps5 = [r for r in inter5 if r["gene_type"] == "pseudogene"]
+put("res EUR R5 pseudo lowmap", sum(r["removed_by_mappability"] == "True" for r in ps5), "stage4a/residual_hits.tsv", "EUR,R5,inter pseudogene removed_by_mappability (mappability<0.8)", "int")
+put("res EUR R5 pseudo highmap", sum(r["removed_by_mappability"] != "True" and r["removed_by_crossmap"] == "True" for r in ps5), "stage4a/residual_hits.tsv", "EUR,R5,inter pseudogene kept by mappability, removed_by_crossmap", "int")
 dist = {(r["arm"], r["rung"], r["locus_id"], r["gene_symbol"]): r for r in res}
 blk = [r for r in res if r["gene_symbol"] == "BLK" and r["arm"] in ("EUR", "ALL") and r["rung"] == "R6a"]
 if blk:
@@ -529,7 +532,7 @@ for a, role in [("EUR", "development"), ("ALL", "pooled, shares development samp
 w("tab_model.tex", "\\begin{tabular}{@{}llrrrllll@{}}\n\\toprule\n"
   "Sample & Role & First & Revised & Revised, & \\multicolumn{4}{c}{Revised: predicted / permutation mean}\\\\\n"
   "\\cmidrule(l){6-9}\n & & version & version & informative & $10^{-6}$ & $10^{-8}$ & Bonf. & BH\\\\\n"
-  " & & pass & pass & cells pass & & & & \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n")
+  " & & pass & pass & tests pass & & & & \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n")
 
 # EUR development ratio ranges (for text), from dev ratios file if present
 if dr:
@@ -549,7 +552,7 @@ for a in ARMS:
             lines.append(f"{a} & {THR_LABEL[t]} & {g} & {fmt(r['observed'], 'int')} & {iv(r, 'perm')} & {fmt(r['perm_max'])} & {iv(r, 'matched')}\\\\")
         lines.append("\\addlinespace")
 w("tabS_ladder_full.tex", "{\\small\\setlength{\\tabcolsep}{3pt}\n\\begin{longtable}{@{}lllrlrl@{}}\n"
-  "\\caption{Full ladder: hits over all trans pairs for every sample, threshold and step. Permutation and matched-SNP columns give the mean and the 2.5--97.5\\% interval over replicates.}\\label{tab:S_ladder}\\\\\n"
+  "\\caption{Hits over all trans pairs for every sample, threshold and step. Permutation and matched-SNP columns give the mean and the 2.5--97.5\\% interval over replicates.}\\label{tab:S_ladder}\\\\\n"
   "\\toprule\nSample & Threshold & Step & TE loci & Permutation & Perm.\\ max & Matched SNPs\\\\\n\\midrule\n\\endfirsthead\n"
   "\\toprule\nSample & Threshold & Step & TE loci & Permutation & Perm.\\ max & Matched SNPs\\\\\n\\midrule\n\\endhead\n"
   "\\bottomrule\n\\endlastfoot\n" + "\n".join(lines[:-1]) + "\n\\end{longtable}\n}\n")
@@ -638,8 +641,8 @@ for r in comp2:
     lines.append(f"{r['arm']} & {r['rung']} & {TL[r['threshold']]} & {fmt(r['perm_mean'])} [{fmt(r['perm_q025'])}, {fmt(r['perm_q975'])}] & "
                  f"{fmt(r['v1_mean'])} & {'yes' if r['v1_pass'] == 'True' else 'no'} & {fmt(r['v2_mean'])} & {'yes' if r['v2_pass'] == 'True' else 'no'} & "
                  f"{fmt(r['perm_sd'])} & {fmt(r['v2_sd'])}\\\\")
-w("tabS_model_cells.tex", "{\\footnotesize\\setlength{\\tabcolsep}{3pt}\n\\begin{longtable}{@{}lllllllllr@{}}\n"
-  "\\caption{Predicted against permutation counts for every cell of the acceptance test. Permutation: mean [2.5\\%, 97.5\\%]. A cell passes when the predicted mean lies in the interval.}\\label{tab:S_cells}\\\\\n"
+w("tabS_model_cells.tex", "{\\scriptsize\\setlength{\\tabcolsep}{2pt}\n\\begin{longtable}{@{}lllllllllr@{}}\n"
+  "\\caption{Predicted against permutation counts for every test of the acceptance test. Permutation: mean [2.5\\%, 97.5\\%]. A test passes when the predicted mean lies in the interval.}\\label{tab:S_cells}\\\\\n"
   "\\toprule\nSample & Step & Thr. & Permutation & First & Pass & Revised & Pass & Perm.\\ sd & Revised sd\\\\\n\\midrule\n\\endfirsthead\n"
   "\\toprule\nSample & Step & Thr. & Permutation & First & Pass & Revised & Pass & Perm.\\ sd & Revised sd\\\\\n\\midrule\n\\endhead\n\\bottomrule\n\\endlastfoot\n"
   + "\n".join(lines) + "\n\\end{longtable}\n}\n")
@@ -652,7 +655,7 @@ for r in dec:
         continue
     lines.append(f"{r['arm']} & {r['rung']} & {TLD[r['threshold']]} & {fmt(r['nominal_Np'])} & {fmt(r['central_minus_Np'])} & {fmt(r['shift_excess'])} & {fmt(r['heavy_excess'])} & {fmt(r['pred_mean'])}\\\\")
 w("tabS_decomp.tex", "{\\small\\setlength{\\tabcolsep}{4pt}\n\\begin{longtable}{@{}lllrrrrr@{}}\n"
-  "\\caption{Decomposition of the predicted mean count of false hits (revised model) into the nominal count $Np$, the within-population variance term, the shared-structure shift and the heavy-tail term (Methods, equation~1).}\\label{tab:S_decomp}\\\\\n"
+  "\\caption{Decomposition of the predicted mean count of false hits (revised version) into the nominal count $Np$, the within-population variance term, the shared-structure shift and the heavy-tail term (Methods, equation~1).}\\label{tab:S_decomp}\\\\\n"
   "\\toprule\nSample & Step & Thr. & Nominal count & Within-pop.\\ variance & Structure shift & Heavy tail & Total\\\\\n\\midrule\n\\endfirsthead\n"
   "\\toprule\nSample & Step & Thr. & Nominal count & Within-pop.\\ variance & Structure shift & Heavy tail & Total\\\\\n\\midrule\n\\endhead\n\\bottomrule\n\\endlastfoot\n"
   + "\n".join(lines) + "\n\\end{longtable}\n}\n")

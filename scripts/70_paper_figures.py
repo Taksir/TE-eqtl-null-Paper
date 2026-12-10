@@ -128,13 +128,13 @@ lo, hi = min(vals_all) / 1.6, max(vals_all) * 1.6
 xs = np.array([lo, hi]); a.fill_between(xs, xs / 2, xs * 2, color='0.88', zorder=0); a.plot(xs, xs, color='0.3', lw=0.8, zorder=1)
 a.set_xscale('log'); a.set_yscale('log'); a.set_xlim(lo, hi); a.set_ylim(lo, hi); a.set_aspect('equal')
 a.set_xlabel('mean false hits in permutations'); a.set_ylabel('predicted false hits'); letter(a, 'A')
-hs = [Line2D([], [], marker='o', mfc='none', mec='0.45', color='0.45', ls='none', ms=5, label='first version (blind)'),
+hs = [Line2D([], [], marker='o', mfc='none', mec='0.45', color='0.45', ls='none', ms=5, label='first version (committed before comparison)'),
       Line2D([], [], marker='o', color='k', ls='none', ms=5, label='revised version (post hoc)')] + \
      [Line2D([], [], marker=m, mfc='white', mec='k', color='k', ls='none', ms=5, label={'EUR': 'European (development)', 'ALL': 'pooled (shares the 358)', 'YRI': 'Yoruba (new individuals)'}[k]) for k, m in MK.items()] + \
      [Line2D([], [], color='0.3', lw=0.8, label='1:1'), Patch(facecolor='0.88', label='factor 2 band')]
 leg.legend(handles=hs, loc='center left', frameon=False)
 D = pd.read_csv(f'{R3B}/decomposition.tsv', sep='\t'); D = D[D.threshold == '1e-08']
-comps = [('nominal_Np', 'nominal count N * p', 'white', ''), ('central_minus_Np', 'within-population variance term', '0.9', '..'), ('shift_excess', 'shared-structure shift', '0.6', ''), ('heavy_excess', 'heavy-tail term', BLUE, '//')]
+comps = [('nominal_Np', r'nominal count $N \times p$', 'white', ''), ('central_minus_Np', 'within-population variance term', '0.9', '..'), ('shift_excess', 'shared-structure shift', '0.6', ''), ('heavy_excess', 'heavy-tail term', BLUE, '//')]
 clipped = []
 bx = [fig.add_subplot(gs[1, 0]), fig.add_subplot(gs[1, 1])]
 for k, (ax, arm) in enumerate(zip(bx, ('EUR', 'ALL'))):
@@ -149,7 +149,7 @@ for k, (ax, arm) in enumerate(zip(bx, ('EUR', 'ALL'))):
     ax.set_yscale('symlog', linthresh=1, linscale=0.5); ax.set_ylim(0, ymax * 2.5)
     tk = [0] + [10 ** j for j in range(0, 8) if 10 ** j <= ymax * 2.5]
     ax.yaxis.set_major_locator(ticker.FixedLocator(tk)); ax.yaxis.set_major_formatter(ticker.FuncFormatter(numfmt)); ax.yaxis.set_minor_locator(ticker.NullLocator())
-    ax.set_xticks(range(len(rr))); ax.set_xticklabels(rr); ax.set_xlabel('correction step'); ax.set_ylabel('predicted false hits at p < 1e-8')
+    ax.set_xticks(range(len(rr))); ax.set_xticklabels(rr); ax.set_xlabel('correction step'); ax.set_ylabel(r'predicted false hits at $p < 10^{-8}$')
     ax.text(0.98, 0.96, {'EUR': 'European', 'ALL': 'pooled'}[arm], transform=ax.transAxes, ha='right', va='top'); ax.grid(axis='y', color='0.9', lw=0.5, zorder=0)
     if k == 0: letter(ax, 'B')
 leg.legend(handles=hs + [Patch(facecolor=fc, edgecolor='k', hatch=h, label=lab) for _, lab, fc, h in comps], loc='center left', frameon=False)

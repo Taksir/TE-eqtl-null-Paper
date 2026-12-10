@@ -1,0 +1,7 @@
+Word count of the main text (prose with headings and in-text citations as printed; without floats, equations, Summary, declarations, reference list and supplement)
+Introduction	644
+Materials and methods	1042
+Results	1439
+Discussion	822
+Main text total	3947
+Summary	200
