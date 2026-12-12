@@ -1,0 +1,66 @@
+VCF records scanned: 68818; kept: 17934; records with multiallelic genotype codes set missing: 0
+
+Records by SVTYPE:
+svtype
+ALU          12748
+LINE1         3048
+DEL_ALU       1238
+SVA            835
+DEL_LINE1       56
+DEL_SVA          9
+
+Records by family x kind:
+kind     DEL    INS    All
+family                    
+ALU     1238  12748  13986
+L1        56   3048   3104
+SVA        9    835    844
+All     1303  16631  17934
+
+Polymorphic in overlap samples (0<AF<1): 11590
+
+Loci with MAF >= 0.01 in pooled overlap (445):
+kind     DEL   INS   All
+family                  
+ALU     1082  4223  5305
+L1        52   552   604
+SVA        8   267   275
+All     1142  5042  6184
+
+Loci with MAF >= 0.05 in pooled overlap (445):
+kind     DEL   INS   All
+family                  
+ALU      965  2232  3197
+L1        44   297   341
+SVA        6   129   135
+All     1015  2658  3673
+
+Loci with MAF >= 0.01 in EUR only (4 pops pooled):
+kind     DEL   INS   All
+family                  
+ALU      996  3200  4196
+L1        47   430   477
+SVA        7   227   234
+All     1050  3857  4907
+
+Loci with MAF >= 0.05 in EUR only (4 pops pooled):
+kind    DEL   INS   All
+family                 
+ALU     921  2204  3125
+L1       41   284   325
+SVA       6   131   137
+All     968  2619  3587
+
+Call rate (pooled) min / median over polymorphic: 1.000 / 1.000
+
+Loci with call_rate_ALL < 0.95: 0
+
+HWE p<1e-3 in CEU among loci with MAF_pop>=5%: 591 of 3651
+
+HWE p<1e-3 in FIN among loci with MAF_pop>=5%: 367 of 3354
+
+HWE p<1e-3 in GBR among loci with MAF_pop>=5%: 451 of 3503
+
+HWE p<1e-3 in TSI among loci with MAF_pop>=5%: 645 of 3602
+
+HWE p<1e-3 in YRI among loci with MAF_pop>=5%: 396 of 4412

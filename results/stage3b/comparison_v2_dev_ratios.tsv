@@ -1,0 +1,9 @@
+arm	role	threshold	cells	n	v2_pass	v1_pass	v2_ratio_min	v2_ratio_median	v2_ratio_max	v1_ratio_min	v1_ratio_median	v1_ratio_max	v2_sd_ratio_min	v2_sd_ratio_median	v2_sd_ratio_max	v1_sd_ratio_median	v2_p0_abs_err_max	v1_p0_abs_err_max
+EUR	development	1e-06	all cells	8	8	8	0.9815	0.9877	0.9993	0.8431	0.9305	1.049	0.5516	0.8575	1.01	0.9489	0	0
+EUR	development	1e-06	excluding [0,0]/[0,1] cells	8	8	8	0.9815	0.9877	0.9993	0.8431	0.9305	1.049	0.5516	0.8575	1.01	0.9489	0	0
+EUR	development	1e-08	all cells	8	8	4	0.9351	1.013	1.127	0.9645	2.015	2.835	0.6717	0.8055	1.054	1.089	0.056	0.023
+EUR	development	1e-08	excluding [0,0]/[0,1] cells	8	8	4	0.9351	1.013	1.127	0.9645	2.015	2.835	0.6717	0.8055	1.054	1.089	0.056	0.023
+EUR	development	BH0.05	all cells	8	8	8	0.6812	0.8054	1.056	0.8231	1.74	4.084	0.5339	0.7422	1.037	1.114	0.045	0.357
+EUR	development	BH0.05	excluding [0,0]/[0,1] cells	5	5	5	0.6812	0.7553	1.016	1.467	2.02	4.084	0.5339	0.7213	0.7814	1.73	0.045	0.357
+EUR	development	bonferroni	all cells	8	8	3	0.8465	0.9531	1.166	1.04	5.07	7.595	0.3954	0.8584	1.042	1.628	0.048	0.3875
+EUR	development	bonferroni	excluding [0,0]/[0,1] cells	5	5	0	0.8465	0.9419	0.9643	4.544	5.906	7.595	0.3954	0.8152	0.8742	2.763	0.048	0.3875

@@ -1,0 +1,5 @@
+threshold	empirical_mean	empirical_sd	empirical_p_zero	mixture_mean	mixture_sd	mixture_p_zero	hermite_series_sd	reps	loci	genes	K	is_ess_fraction
+1e-4	579.58	107.06	0	596.07	168.68	0	138.77	200	1000	6000	10	0.79726
+1e-5	55.04	23.659	0	59.585	33.947	0	35.065	200	1000	6000	10	0.79726
+1e-06	5.1	4.5291	0.005	5.893	6.6042	0.02	9.1357	200	1000	6000	10	0.79726
+1e-08	0.04	0.19645	0.96	0.053	0.25539	0.952	0.66487	200	1000	6000	10	0.79726

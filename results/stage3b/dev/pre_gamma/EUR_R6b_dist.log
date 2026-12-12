@@ -1,0 +1,13 @@
+09:49:05 LD clusters 3474
+09:49:12 hotspot multiplier, K = 46
+09:49:22 cross-locus frailty
+09:49:55 k=1 variance {'1e-12': 2.7637718455628234e-12, '1e-10': 4.5444084744645486e-09, '1e-08': 9.216898375216028e-06, '1e-06': 0.02157567950325542, '0.0001': 51.277266941191705, '0.00266': 10902.551814586728}
+/home/user/te-eqtl-null/src/nullmodel_v2.py:1176: RuntimeWarning: invalid value encountered in divide
+  v_cl_a = np.where(cl_lam > 1e-12, cv ** 2 / np.maximum(cl_lam, 1e-300) ** 2, 0.0)
+09:49:55 clumping variance
+09:50:12 Monte Carlo done
+   arm rung   threshold         p_cut   n_tests  pred_mean  pred_mean_se  pred_mean_mc   pred_sd  q025   q50  q975  p_zero  max_locus_mean  max_locus_q50  max_locus_q975  loci_hit_mean  nominal_Np    central  shift_excess  heavy_excess  lambda_gc_pred  bh_meanfield
+0  EUR  R6b  bonferroni  9.678481e-10  51660999   0.096410      0.000335        0.1015  0.325961   0.0   0.0   1.0  0.9055          0.0945            0.0             1.0         0.1015    0.050000   0.053415      0.001594      0.041401        1.000479           NaN
+1  EUR  R6b       1e-06  1.000000e-06  51660999  62.904136      0.037890       62.7465  8.099632  47.0  63.0  79.0  0.0000          1.5065            1.0             2.0        62.0655   51.660999  52.661616      0.930548      9.311972        1.000479           NaN
+2  EUR  R6b       1e-08  1.000000e-08  51660999   0.816170      0.001547        0.8090  0.930028   0.0   1.0   3.0  0.4590          0.5410            1.0             1.0         0.8090    0.516610   0.541111      0.013764      0.261295        1.000479           NaN
+3  EUR  R6b      BH0.05           NaN  51660999   0.113000      0.008071        0.1130  0.360966   0.0   0.0   1.0  0.9020             NaN            NaN             NaN            NaN         NaN        NaN           NaN           NaN        1.000479           0.0

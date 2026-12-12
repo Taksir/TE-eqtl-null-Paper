@@ -1,0 +1,18 @@
+Cross-mappability resource: hg19_gencode19_75merExon_36merUTR_2mismatch; gene mappability file rows 57820, with NA mappability 1334; unique unversioned ids 57820
+Geuvadis published (GD462) genes: 23722; present in gene mappability file (unversioned id match): 23263; with non-NA mappability: 23260
+  of those with non-NA mappability, mappability < 1: 17245; < 0.9: 5596
+  with at least one nonzero cross-mappability partner as source (outgoing): 15126; as target (incoming): 15838
+All 53934 GENCODE v12 genes present in gene mappability file: 51079
+Not present among GD462 genes, by gene type:
+gene_type
+processed_transcript        94
+pseudogene                  79
+antisense                   77
+protein_coding              70
+lincRNA                     51
+rRNA_pseudogene             28
+sense_intronic              15
+sense_overlapping            9
+snoRNA                       8
+3prime_overlapping_ncrna     7
+Versioned ids identical between v12 and v19 for GD462 genes: not tested (match is on unversioned id only; coordinates/exon structure can differ between GENCODE v12 and v19)

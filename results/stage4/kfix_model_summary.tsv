@@ -1,0 +1,3 @@
+K	cells	pred_pass	zero_pass	median_abs_rel_err	within_20pct	fixed_cells	nominal_pass_fixed	pred_pass_fixed	nominal_closer_fixed
+17	16	1	11	5.617215131	0	12	10	1	12
+13	16	9	11	2.471285968	0	12	10	5	9

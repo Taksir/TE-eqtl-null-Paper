@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "How adjustment and mappability filters change trans TE-eQTL discoveries in Geuvadis"
+type: software
+authors:
+  - family-names: "Majumder"
+    given-names: "Md Taksir Hasan"
+    orcid: "https://orcid.org/0009-0009-0936-5835"
+    affiliation: "University of North Carolina at Chapel Hill"
+repository-code: "https://github.com/Taksir/TE-eqtl-null-paper"
+license: MIT
+date-released: "2026-12-12"
+keywords:
+  - transposable elements
+  - eQTL
+  - trans-eQTL
+  - null model
+  - mappability
+  - population structure
+  - Geuvadis
+  - 1000 Genomes

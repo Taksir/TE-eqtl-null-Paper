@@ -1,0 +1,123 @@
+GENCODE v12 gene records: 53934; unique ids 53934; unique unversioned ids 53934
+
+GD660 columns: 660 runs of 462 individuals; individuals with >1 run: 169
+
+Of those, sdrf run == run with highest Spearman rho to the GD462 PEER column: 169 of 169
+
+Genes in GD660 (all GENCODE v12): 53934; in published PEER matrix GD462: 23722
+
+Genes with zero count in >50% of the 462 sdrf runs (README rule): kept 23754; removed 30180
+
+  of the published GD462 genes, passing that rule on 462 runs: 23722; published genes failing: 0; non-published passing: 32
+
+Genes with zero count in >50% of the 445 overlap runs: kept 23735
+
+  published GD462 genes that pass in the 445: 23711
+
+Genes missing from GTF join: 0
+
+GD462 genes: matrix Coord == GTF TSS: 23722 of 23722; chr agrees: 23722
+
+Gene type, all GENCODE v12 genes in GD660:
+gene_type
+protein_coding              20110
+pseudogene                  12648
+lincRNA                      5749
+antisense                    3981
+snRNA                        1944
+miRNA                        1756
+snoRNA                       1521
+processed_transcript         1288
+misc_RNA                     1187
+scRNA_pseudogene              787
+Mt_tRNA_pseudogene            580
+rRNA                          531
+sense_intronic                486
+rRNA_pseudogene               179
+IG_V_pseudogene               152
+sense_overlapping             149
+tRNA_pseudogene               128
+IG_V_gene                     126
+non_coding                    105
+TR_V_gene                      97
+TR_J_gene                      74
+snRNA_pseudogene               73
+snoRNA_pseudogene              73
+3prime_overlapping_ncrna       32
+polymorphic_pseudogene         29
+IG_D_gene                      27
+TR_V_pseudogene                27
+Mt_tRNA                        22
+IG_J_gene                      18
+miRNA_pseudogene               15
+IG_C_gene                      14
+IG_C_pseudogene                 6
+TR_C_gene                       5
+TR_J_pseudogene                 4
+IG_J_pseudogene                 3
+misc_RNA_pseudogene             3
+TR_D_gene                       3
+Mt_rRNA                         2
+
+Gene type, GD462 published (PEER) genes:
+gene_type
+protein_coding              15280
+pseudogene                   4853
+antisense                    1450
+lincRNA                      1153
+processed_transcript          476
+IG_V_gene                     114
+sense_intronic                 91
+sense_overlapping              82
+non_coding                     34
+rRNA_pseudogene                30
+scRNA_pseudogene               26
+IG_V_pseudogene                18
+snoRNA                         18
+misc_RNA                       17
+snRNA                          16
+3prime_overlapping_ncrna       14
+IG_C_gene                      14
+polymorphic_pseudogene         11
+TR_V_gene                       5
+IG_C_pseudogene                 4
+Mt_tRNA_pseudogene              3
+TR_C_gene                       3
+miRNA                           3
+TR_V_pseudogene                 2
+Mt_rRNA                         2
+miRNA_pseudogene                1
+rRNA                            1
+Mt_tRNA                         1
+
+Gene chromosome, GD462 genes:
+chr
+1     2479
+2     1617
+3     1275
+19    1265
+12    1258
+11    1251
+17    1242
+6     1240
+7     1182
+16    1170
+5     1103
+9     1035
+10     932
+15     916
+X      912
+4      883
+14     876
+8      854
+22     633
+20     561
+13     433
+21     266
+18     250
+Y       73
+M       16
+
+PEER matrix value summary (445 samples): min -3465.217 max 75846.531; negative entries 373524 of 10556290
+
+Gene count total per sample (445): min 17951114 median 54651700 max 151223536

@@ -1,0 +1,13 @@
+arm	group	cells	v1_pass	v2_pass	zero_pass	v2_closer	v2_median_abs_rel_err	v2_within_20pct	fixed_cells	nominal_pass_fixed	v2_pass_fixed	nominal_closer_fixed
+EUR	all	32	23	32	15	26	0.04602399952	28	24	12	24	0
+EUR	plain	16	8	16	4	16	0.03452420936	14	12	2	12	0
+EUR	adjusted	16	15	16	11	10	0.07489041984	14	12	10	12	0
+EUR	rank_and_filters	12	12	12	9	6	0.07489041984	11	9	9	9	0
+ALL	all	32	25	32	11	32	0.03996557657	27	24	10	24	0
+ALL	plain	16	10	16	0	16	0.01272806593	15	12	0	12	0
+ALL	adjusted	16	15	16	11	16	0.07674286381	12	12	10	12	0
+ALL	rank_and_filters	12	12	12	9	12	0.1133441964	9	9	9	9	0
+YRI	all	28	14	13	11	15	1.334545587	12	21	10	10	12
+YRI	plain	12	2	12	0	12	0.02980773345	12	9	0	9	0
+YRI	adjusted	16	12	1	11	3	5.617215131	0	12	10	1	12
+YRI	rank_and_filters	12	12	0	9	0	7.469690997	0	9	9	0	9

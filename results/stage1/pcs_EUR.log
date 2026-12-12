@@ -1,0 +1,36 @@
+PLINK v2.00a6 AVX2 (23 Nov 2023)
+Options in effect:
+  --keep /home/user/te-eqtl-null/data/work/keep_EUR.txt
+  --maf 0.05
+  --memory 3000
+  --out /home/user/te-eqtl-null/results/stage1/pcs_EUR
+  --pca 20
+  --pfile /home/user/te-eqtl-null/data/work/snp/common_pruned
+
+Hostname: vm
+Working directory: /home/user/te-eqtl-null
+Start time: Thu Dec 10 03:03:18 2026
+
+Random number seed: 1796871798
+16087 MiB RAM detected, ~15457 available; reserving 3000 MiB for main
+workspace.
+Using up to 4 compute threads.
+445 samples (0 females, 0 males, 445 ambiguous; 445 founders) loaded from
+/home/user/te-eqtl-null/data/work/snp/common_pruned.psam.
+114160 variants loaded from
+/home/user/te-eqtl-null/data/work/snp/common_pruned.pvar.
+Note: No phenotype data present.
+--keep: 358 samples remaining.
+358 samples (0 females, 0 males, 358 ambiguous; 358 founders) remaining after
+main filters.
+Calculating allele frequencies... done.
+5856 variants removed due to allele frequency threshold(s)
+(--maf/--max-maf/--mac/--max-mac).
+108304 variants remaining after main filters.
+Constructing GRM: done.
+Extracting eigenvalues and eigenvectors... done.
+--pca: Eigenvectors written to
+/home/user/te-eqtl-null/results/stage1/pcs_EUR.eigenvec , and eigenvalues
+written to /home/user/te-eqtl-null/results/stage1/pcs_EUR.eigenval .
+
+End time: Thu Dec 10 03:03:20 2026

@@ -1,0 +1,11 @@
+arm	role	cells	n	v1_pass	v2_pass	near_zero_cells
+ALL	held-out	all cells	32	25	32	4
+ALL	held-out	excluding [0,0]/[0,1] cells	28	21	28	0
+EUR	development	all cells	32	23	32	6
+EUR	development	excluding [0,0]/[0,1] cells	26	17	26	0
+YRI	held-out	all cells	28	14	13	5
+YRI	held-out	excluding [0,0]/[0,1] cells	23	9	13	0
+total	all	all cells	92	62	77	15
+total	all	excluding [0,0]/[0,1] cells	77	47	67	0
+ALL+YRI	held-out	all cells	60	39	45	9
+ALL+YRI	held-out	excluding [0,0]/[0,1] cells	51	30	41	0

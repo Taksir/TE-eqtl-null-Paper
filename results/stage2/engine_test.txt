@@ -1,0 +1,22 @@
+== real expression subset (EUR R4 covariates): 300 loci x 2000 genes, n=358, q=43, df=313, trans tests 599597 (engine 599597)
+BH hits: statsmodels 0, engine 0; BH cutoff p: statsmodels nan, engine 0.000000e+00
+Bonferroni hits: direct 0, engine 0; p<1e-6: direct 0, engine 0; p<1e-8: direct 0, engine 0
+lambda_GC: direct 1.002424, engine 1.002424
+cumulative p histogram: max abs diff over grid 9 (relative to 599597 tests); exact below candidate cut: 0
+300 candidate pairs vs statsmodels OLS (const + dosage + covariates): max |log10 p diff| 8.93e-13, max relative t diff 1.46e-13
+300 random pairs: max relative p diff, direct formula vs statsmodels: 1.19e-12
+linregress (no covariates) p 7.106024e-01 vs formula 7.106024e-01
+== real subset with 40 synthetic spiked genes: 300 loci x 2000 genes, n=358, q=43, df=313, trans tests 599597 (engine 599597)
+BH hits: statsmodels 42, engine 42; BH cutoff p: statsmodels 3.064249e-06, engine 3.064249e-06
+Bonferroni hits: direct 40, engine 40; p<1e-6: direct 40, engine 40; p<1e-8: direct 40, engine 40
+lambda_GC: direct 1.003168, engine 1.003166
+cumulative p histogram: max abs diff over grid 9 (relative to 599597 tests); exact below candidate cut: 0
+300 candidate pairs vs statsmodels OLS (const + dosage + covariates): max |log10 p diff| 1.82e-12, max relative t diff 1.25e-13
+300 random pairs: max relative p diff, direct formula vs statsmodels: 1.42e-12
+linregress (no covariates) p 7.106024e-01 vs formula 7.106024e-01
+far tail t=5, df=313: log10 p engine -6.019285 scipy logsf -6.019285
+far tail t=10, df=313: log10 p engine -19.885912 scipy logsf -19.885912
+far tail t=20, df=313: log10 p engine -57.177559 scipy logsf -57.177559
+far tail t=30, df=313: log10 p engine -93.353375 scipy logsf -93.353375
+far tail t=40, df=313: log10 p engine -124.343355 scipy logsf -124.343355
+far tail t=60, df=313: log10 p engine -173.003297 scipy logsf -173.003297

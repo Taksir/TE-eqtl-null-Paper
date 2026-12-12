@@ -1,0 +1,2 @@
+# large per-pair arrays of scripts/61 (about 14 MB each); regenerate with scripts/66_run_queue.sh
+*.npz

@@ -1,0 +1,39 @@
+# Downloads and intermediate files: the scripts rebuild them
+data/raw/
+data/work/
+*.vcf.gz
+*.vcf.gz.tbi
+*.bed
+*.bim
+*.fam
+*.pgen
+*.pvar
+*.psam
+*.fastq*
+*.sra
+*.part
+*.lock
+data/manifest.tsv.tmp
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# Manuscript, derivation notes and PDF files: not part of this repository (figures stay as PNG)
+paper/
+derivation/
+*.pdf
+
+# Run logs of the queue scripts
+results/stage3b/work/logs/
+results/stage3b/work_kfix/logs/
+
+# Private review files of the author
+audits/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

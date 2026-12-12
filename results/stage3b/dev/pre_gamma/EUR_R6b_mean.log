@@ -1,0 +1,17 @@
+09:36:30 proxy: moments range
+09:36:31 proxy table 115 x 81 x 75; mu max 0.027 sigma~ 0.805-1.193
+09:36:31 proxy sums and sampling
+09:36:46 saddlepoint on 112256 sampled pairs
+09:37:03   1500/112256 pairs
+09:38:35   16500/112256 pairs
+09:40:15   31500/112256 pairs
+09:41:57   46500/112256 pairs
+09:43:33   61500/112256 pairs
+09:45:08   76500/112256 pairs
+09:46:51   91500/112256 pairs
+09:48:25   106500/112256 pairs
+09:49:01 done
+EUR R6b p=9.68e-10: v2 mean 0.10 (se 0.00); proxy 0.06; central 0.05; Np 0.05
+EUR R6b p=1e-06: v2 mean 62.90 (se 0.04); proxy 53.59; central 52.66; Np 51.66
+EUR R6b p=1e-08: v2 mean 0.82 (se 0.00); proxy 0.55; central 0.54; Np 0.52
+seconds 757 gmax 0.40952091988997985
